@@ -1,0 +1,45 @@
+{
+  "id": "hunga-tonga-2022",
+  "title": "Hunga Tonga–Hunga Haʻapai",
+  "date": "January 15, 2022",
+  "year": 2022,
+  "category": "Volcanic",
+  "severity": "VEI 5–6",
+  "location": "Tonga, South Pacific",
+  "coords": [
+    -20.536,
+    -175.382
+  ],
+  "summary": "A submarine caldera eruption launched the highest volcanic plume ever recorded by satellites—reaching the mesosphere at 57 km—and injected 146 million tons of water vapor into the stratosphere.",
+  "stats": {
+    "Plume Height": "57 km",
+    "Lightning": "400,000+ strikes",
+    "Lamb Wave": "Circled globe 4x"
+  },
+  "overview": [
+    "Hunga Tonga–Hunga Haʻapai is a massive submarine volcano whose rim barely broke the Pacific Ocean surface. On January 15, 2022, explosive interaction between rising magma and seawater triggered the largest atmospheric explosion recorded by modern instruments.",
+    "The blast vaporized enormous quantities of ocean water, driving a volcanic plume 57 kilometers high—punching straight through the stratosphere and into the mesosphere for the first time in satellite history.",
+    "Atmospheric pressure waves (Lamb waves) circled the entire planet four times, generating unusual meteotsunamis even in distant ocean basins like the Caribbean and Mediterranean."
+  ],
+  "timeline": [
+    {
+      "time": "Dec 20, 2021",
+      "detail": "Submarine eruptive activity resumes, expanding the small volcanic island."
+    },
+    {
+      "time": "Jan 15, 04:14 UTC",
+      "detail": "Cataclysmic submarine detonation obliterates the island and launches a 57 km plume."
+    },
+    {
+      "time": "Jan 15, 04:30 UTC",
+      "detail": "Tsunami waves up to 15 meters strike Tonga's outer islands and sever its undersea internet cable."
+    },
+    {
+      "time": "Jan 15–18, 2022",
+      "detail": "Barometers worldwide record the pressure wave circling Earth multiple times."
+    }
+  ],
+  "aftermath": "Unlike sulfur-heavy eruptions that cool the climate, Hunga Tonga injected roughly 146 million metric tons of water vapor (a greenhouse gas) into the stratosphere—increasing stratospheric water content by ~10% and creating a unique multi-year climate study.",
+  "image": "",
+  "videoUrl": ""
+}

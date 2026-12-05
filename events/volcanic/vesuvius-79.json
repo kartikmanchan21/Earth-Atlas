@@ -1,0 +1,45 @@
+{
+  "id": "vesuvius-79",
+  "title": "Mount Vesuvius & Pompeii",
+  "date": "79 CE",
+  "year": 79,
+  "category": "Volcanic",
+  "severity": "VEI 5",
+  "location": "Bay of Naples, Italy",
+  "coords": [
+    40.8224,
+    14.4289
+  ],
+  "summary": "A Plinian eruption ejected a 33 km column of pumice and ash before collapsing into superheated pyroclastic surges that buried the Roman cities of Pompeii and Herculaneum in minutes.",
+  "stats": {
+    "Plume Height": "33 km",
+    "Ash Depth": "4–6 meters",
+    "Thermal Energy": "100,000x Hiroshima"
+  },
+  "overview": [
+    "For centuries, Romans viewed Mount Vesuvius as a fertile, dormant mountain covered in vineyards. In 79 CE, a catastrophic eruption shattered that illusion over the course of roughly 24 hours.",
+    "The first phase launched a towering 33-kilometer umbrella cloud of pumice and volcanic ash, documented in eyewitness letters by Pliny the Younger—giving 'Plinian eruptions' their scientific name.",
+    "During the night and following morning, the eruption column repeatedly collapsed, sending lethal 300–500°C pyroclastic surges racing down the slopes at over 100 km/h, instantly overwhelming Herculaneum and Pompeii."
+  ],
+  "timeline": [
+    {
+      "time": "Day 1, ~1:00 PM",
+      "detail": "Initial explosion blasts a towering pine-tree-shaped ash column into the sky."
+    },
+    {
+      "time": "Day 1, Afternoon",
+      "detail": "Pumice rains heavily on Pompeii, collapsing roofs under accumulating weight."
+    },
+    {
+      "time": "Day 2, ~1:00 AM",
+      "detail": "First pyroclastic surges bury Herculaneum beneath up to 20 meters of volcanic material."
+    },
+    {
+      "time": "Day 2, ~7:30 AM",
+      "detail": "Dense pyroclastic flows sweep directly through Pompeii."
+    }
+  ],
+  "aftermath": "Sealed beneath meters of volcanic ash, Pompeii and Herculaneum were preserved as an extraordinary snapshot of daily Roman life. Today, Vesuvius remains one of the most closely monitored active volcanoes on Earth due to the 3 million people living nearby.",
+  "image": "",
+  "videoUrl": ""
+}
