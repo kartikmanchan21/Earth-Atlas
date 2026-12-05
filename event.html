@@ -42,16 +42,41 @@
           aria-expanded="false"
           aria-haspopup="true"
         >
-          <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
-          </svg>
-          <span>Profile</span>
+          <span class="profile-avatar-wrap" id="navAvatarWrap">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+            </svg>
+          </span>
+          <span id="navProfileName">Explorer</span>
           <svg class="chevron-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 12 15 18 9"></polyline>
           </svg>
         </button>
 
         <div class="profile-dropdown hidden" id="profileDropdown" role="menu">
+          <div class="dropdown-user-header">
+            <div class="dropdown-avatar" id="dropdownAvatarWrap">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+              </svg>
+            </div>
+            <div class="dropdown-user-meta">
+              <strong id="dropdownUserName">Explorer</strong>
+              <span id="dropdownUserTag">Cartographer</span>
+            </div>
+          </div>
+
+          <div class="dropdown-divider"></div>
+
+          <button type="button" id="openProfileModalBtn" class="dropdown-item-btn">
+            <svg class="menu-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>Edit Profile</span>
+          </button>
+
+          <div class="dropdown-divider"></div>
           <div class="dropdown-section-label">Appearance</div>
           <div class="theme-segmented" id="themeSegmented" role="group" aria-label="Theme">
             <button type="button" class="theme-seg-btn" data-theme-option="light" title="Light mode">
@@ -97,7 +122,6 @@
       <img id="evImage" src="" alt="" />
     </div>
 
-    <!-- Before / After Draggable Comparison Slider (auto-shows when beforeImage & afterImage exist) -->
     <section id="baSection" class="content-block hidden">
       <h2>Before &amp; After Terrain</h2>
       <div class="ba-slider" id="baSlider">
@@ -161,7 +185,6 @@
       </aside>
     </div>
 
-    <!-- Related Events Bar -->
     <section id="relatedSection" class="related-section hidden">
       <h2>Explore Related Events</h2>
       <div id="relatedGrid" class="related-grid"></div>
@@ -183,6 +206,56 @@
       </div>
 
       <div class="compare-grid" id="compareGrid"></div>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div id="profileModal" class="modal-backdrop hidden" aria-hidden="true">
+    <div class="modal-card compact-modal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+      <div class="modal-header">
+        <h2 id="profileModalTitle">Edit Profile</h2>
+        <button type="button" id="closeProfileModal" class="close-btn modal-close" aria-label="Close profile">&times;</button>
+      </div>
+
+      <form id="profileForm" class="modal-form">
+        <div class="pfp-editor">
+          <div class="pfp-preview" id="pfpPreview"></div>
+          <div class="pfp-actions">
+            <label class="tool-btn file-upload-btn">
+              Upload Photo
+              <input type="file" id="pfpFileInput" accept="image/*" hidden />
+            </label>
+            <button type="button" id="pfpRemoveBtn" class="tool-btn">Remove</button>
+          </div>
+        </div>
+
+        <label class="field-label">
+          <span>Display Name</span>
+          <input type="text" id="profileNameInput" maxlength="24" placeholder="Explorer" />
+        </label>
+
+        <label class="field-label">
+          <span>Title / Badge</span>
+          <input type="text" id="profileTitleInput" maxlength="28" placeholder="Cartographer" />
+        </label>
+
+        <div class="field-label">
+          <span>Quick Avatar Presets</span>
+          <div class="avatar-presets" id="avatarPresets">
+            <button type="button" class="preset-avatar" data-emoji="🌋" title="Volcano">🌋</button>
+            <button type="button" class="preset-avatar" data-emoji="🧭" title="Compass">🧭</button>
+            <button type="button" class="preset-avatar" data-emoji="🌍" title="Globe">🌍</button>
+            <button type="button" class="preset-avatar" data-emoji="⚡" title="Lightning">⚡</button>
+            <button type="button" class="preset-avatar" data-emoji="🛰️" title="Satellite">🛰️</button>
+            <button type="button" class="preset-avatar" data-emoji="☄️" title="Meteor">☄️</button>
+          </div>
+        </div>
+
+        <div class="modal-footer-actions">
+          <button type="button" id="cancelProfileBtn" class="tool-btn">Cancel</button>
+          <button type="submit" class="more-btn guide-next-btn">Save Profile</button>
+        </div>
+      </form>
     </div>
   </div>
 
