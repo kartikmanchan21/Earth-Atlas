@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Earth Atlas — Interactive Disaster &amp; Anomaly Archive</title>
 
-  <!-- Prevent theme flash -->
   <script>
     (function () {
       const pref = localStorage.getItem("earth-atlas-theme") || "dark";
@@ -19,10 +18,7 @@
     })();
   </script>
 
-  <!-- Leaflet 1.9.4 CSS -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-
-  <!-- Inter & JetBrains Mono Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -32,10 +28,9 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- Fullscreen Map Container -->
   <div id="map"></div>
 
-  <!-- Top Navigation & Controls Overlay -->
+  <!-- Top Navigation & Controls -->
   <header class="top-bar">
     <div class="brand">
       <span class="pulse-dot"></span>
@@ -50,7 +45,7 @@
         <input
           type="text"
           id="searchInput"
-          placeholder="Search event, location, year..."
+          placeholder="Search (press /)..."
           autocomplete="off"
         />
       </div>
@@ -63,11 +58,19 @@
         <button class="pill" data-category="Atmospheric">Atmospheric</button>
       </div>
 
-      <button id="randomBtn" class="action-btn" title="Jump to a random event">
-        Random Mystery
+      <button type="button" id="platesBtn" class="tool-btn" title="Toggle Tectonic Plate Boundaries &amp; Ring of Fire">
+        Plates
       </button>
 
-      <!-- Profile Dropdown Menu -->
+      <button type="button" id="compareBtn" class="tool-btn" title="Compare two disasters side by side">
+        Compare
+      </button>
+
+      <button type="button" id="randomBtn" class="action-btn" title="Random event (press R)">
+        Random
+      </button>
+
+      <!-- Profile Dropdown -->
       <div class="profile-menu" id="profileMenu">
         <button
           type="button"
@@ -111,12 +114,21 @@
               <span>Dark</span>
             </button>
           </div>
+
+          <div class="dropdown-divider"></div>
+          <div class="dropdown-section-label">Shortcuts</div>
+          <div class="shortcuts-list">
+            <div><kbd>/</kbd> Search</div>
+            <div><kbd>R</kbd> Random</div>
+            <div><kbd>&larr;</kbd> <kbd>&rarr;</kbd> Cycle</div>
+            <div><kbd>Esc</kbd> Close</div>
+          </div>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Bottom Event Counter & Legend -->
+  <!-- Bottom-Left Legend & Counter -->
   <footer class="bottom-bar">
     <div class="legend">
       <span class="legend-item"><i class="dot volcanic"></i> Volcanic</span>
@@ -127,7 +139,25 @@
     <div class="counter" id="eventCounter">Loading archive...</div>
   </footer>
 
-  <!-- Bottom-Right Icon-Only Map Style Switcher (Black vs. Terrain) -->
+  <!-- Bottom-Center Historical Timeline Scrubber -->
+  <div class="timeline-dock" id="timelineDock">
+    <button type="button" id="playTimelineBtn" class="play-btn" title="Play / Pause historical timeline" aria-label="Play timeline">
+      &#9654;
+    </button>
+    <span class="timeline-bound">79 CE</span>
+    <input
+      type="range"
+      id="timelineSlider"
+      min="79"
+      max="2026"
+      value="2026"
+      step="1"
+      aria-label="Filter events up to year"
+    />
+    <span class="timeline-year" id="timelineYear">&le; 2026</span>
+  </div>
+
+  <!-- Bottom-Right Icon-Only Map Style Switcher -->
   <button
     type="button"
     id="mapStyleToggle"
@@ -157,6 +187,8 @@
 
       <p id="dossierSummary" class="summary-text"></p>
 
+      <div id="dossierImpact" class="impact-pill hidden"></div>
+
       <div class="stats-grid" id="dossierStats"></div>
 
       <div class="coords-box">
@@ -181,7 +213,24 @@
     </div>
   </aside>
 
-  <!-- Leaflet 1.9.4 JS -->
+  <!-- Side-by-Side Compare Modal -->
+  <div id="compareModal" class="modal-backdrop hidden" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="compareHeading">
+      <div class="modal-header">
+        <h2 id="compareHeading">Compare Disasters</h2>
+        <button type="button" id="closeCompare" class="close-btn modal-close" aria-label="Close compare">&times;</button>
+      </div>
+
+      <div class="compare-selectors">
+        <select id="compareSelectA" aria-label="First disaster"></select>
+        <span class="vs-badge">VS</span>
+        <select id="compareSelectB" aria-label="Second disaster"></select>
+      </div>
+
+      <div class="compare-grid" id="compareGrid"></div>
+    </div>
+  </div>
+
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="js/app.js"></script>
 </body>
