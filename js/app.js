@@ -9,6 +9,7 @@ let allEvents = [];
 let activeCategory = "All";
 let searchQuery = "";
 let markersLayer = null;
+let activeBaseLayer = null;
 
 // Initialize Leaflet Map
 const map = L.map("map", {
@@ -22,23 +23,67 @@ const map = L.map("map", {
 
 L.control.zoom({ position: "bottomright" }).addTo(map);
 
-// Esri World Dark Gray Base (free, no API key required)
-L.tileLayer(
-  "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+// Terrain Tile Layers (Free, no API key required)
+// Dark Mode: Esri World Imagery (rich physical satellite terrain) + Boundaries/Labels
+const darkTerrainLayer = L.layerGroup([
+  L.tileLayer(
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+    {
+      attribution: "Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics",
+      maxZoom: 16
+    }
+  ),
+  L.tileLayer(
+    "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+    {
+      maxZoom: 16,
+      pane: "overlayPane"
+    }
+  )
+]);
+
+// Light Mode: Esri World Topo Map (crisp light shaded-relief terrain + elevation & labels)
+const lightTerrainLayer = L.tileLayer(
+  "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
   {
-    attribution: "Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ",
+    attribution: "Tiles © Esri — Esri, DeLorme, NAVTEQ, TomTom, USGS",
     maxZoom: 16
   }
-).addTo(map);
+);
 
-// Esri World Dark Gray Reference (city & country labels)
-L.tileLayer(
-  "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
-  {
-    maxZoom: 16,
-    pane: "overlayPane"
+// Theme Switcher
+const themeToggleBtn = document.getElementById("themeToggle");
+const themeIcon = document.getElementById("themeIcon");
+const themeLabel = document.getElementById("themeLabel");
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  localStorage.setItem("earth-atlas-theme", theme);
+
+  if (activeBaseLayer) {
+    map.removeLayer(activeBaseLayer);
   }
-).addTo(map);
+
+  if (theme === "light") {
+    activeBaseLayer = lightTerrainLayer;
+    themeIcon.textContent = "🌙";
+    themeLabel.textContent = "Dark";
+  } else {
+    activeBaseLayer = darkTerrainLayer;
+    themeIcon.textContent = "☀️";
+    themeLabel.textContent = "Light";
+  }
+
+  activeBaseLayer.addTo(map);
+}
+
+const initialTheme = localStorage.getItem("earth-atlas-theme") || "dark";
+applyTheme(initialTheme);
+
+themeToggleBtn.addEventListener("click", () => {
+  const current = document.documentElement.getAttribute("data-theme") || "dark";
+  applyTheme(current === "dark" ? "light" : "dark");
+});
 
 markersLayer = L.layerGroup().addTo(map);
 
@@ -107,10 +152,8 @@ function openDossier(ev) {
   document.getElementById("dossierSummary").textContent = ev.summary;
   document.getElementById("dossierCoords").textContent = `${ev.coords[0].toFixed(4)}, ${ev.coords[1].toFixed(4)}`;
 
-  // Link to the single master event.html page with ?id=<category>/<id>
   document.getElementById("dossierMore").href = `event.html?id=${encodeURIComponent(ev._path)}`;
 
-  // Optional Image
   const imgWrap = document.getElementById("dossierImageWrap");
   const imgEl = document.getElementById("dossierImage");
   if (ev.image) {
@@ -121,7 +164,6 @@ function openDossier(ev) {
     imgWrap.classList.add("hidden");
   }
 
-  // Stats Grid
   const statsGrid = document.getElementById("dossierStats");
   statsGrid.innerHTML = "";
   Object.entries(ev.stats || {}).forEach(([label, value]) => {
@@ -131,7 +173,6 @@ function openDossier(ev) {
     statsGrid.appendChild(card);
   });
 
-  // Optional Video Link
   const videoBtn = document.getElementById("dossierVideo");
   if (ev.videoUrl) {
     videoBtn.href = ev.videoUrl;
