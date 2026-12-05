@@ -80,6 +80,8 @@ html, body {
 #map {
   position: fixed;
   inset: 0;
+  width: 100vw;
+  height: 100vh;
   z-index: 1;
   background: var(--map-bg);
 }
@@ -615,26 +617,24 @@ html[data-theme="light"] .leaflet-tile-pane {
   color: var(--code-color) !important;
 }
 
-/* Bottom-Right Map Style Switcher */
+/* Bottom-Right Icon-Only Map Style Switcher */
 .map-style-btn {
   position: fixed;
-  bottom: 16px;
-  right: 58px;
+  bottom: 24px;
+  right: 56px;
   z-index: 500;
+  width: 38px;
+  height: 38px;
+  padding: 0;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 9px 14px;
+  justify-content: center;
   background: var(--surface);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--border);
   border-radius: 10px;
   box-shadow: var(--shadow);
-  color: var(--text);
-  font-family: inherit;
-  font-size: 0.78rem;
-  font-weight: 600;
   cursor: pointer;
   transition: transform 0.15s ease, border-color 0.2s ease;
 }
@@ -645,11 +645,12 @@ html[data-theme="light"] .leaflet-tile-pane {
 }
 
 .map-swatch {
-  width: 12px;
-  height: 12px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
-  border: 1px solid var(--border);
+  border: 2px solid var(--border);
   background: #111111;
+  transition: background 0.2s ease;
 }
 
 .map-swatch.terrain {
