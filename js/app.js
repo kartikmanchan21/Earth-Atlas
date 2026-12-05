@@ -24,7 +24,6 @@ const map = L.map("map", {
 L.control.zoom({ position: "bottomright" }).addTo(map);
 
 // Terrain Tile Layers (Free, no API key required)
-// Dark Mode: Esri World Imagery (rich physical satellite terrain) + Boundaries/Labels
 const darkTerrainLayer = L.layerGroup([
   L.tileLayer(
     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
@@ -42,7 +41,6 @@ const darkTerrainLayer = L.layerGroup([
   )
 ]);
 
-// Light Mode: Esri World Topo Map (crisp light shaded-relief terrain + elevation & labels)
 const lightTerrainLayer = L.tileLayer(
   "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
   {
@@ -51,39 +49,76 @@ const lightTerrainLayer = L.tileLayer(
   }
 );
 
-// Theme Switcher
-const themeToggleBtn = document.getElementById("themeToggle");
-const themeIcon = document.getElementById("themeIcon");
-const themeLabel = document.getElementById("themeLabel");
+// Profile Dropdown & 3-Way Theme Switcher (Light / Auto / Dark)
+const profileMenu = document.getElementById("profileMenu");
+const profileTrigger = document.getElementById("profileTrigger");
+const profileDropdown = document.getElementById("profileDropdown");
+const themeSegmented = document.getElementById("themeSegmented");
+const systemLightQuery = window.matchMedia("(prefers-color-scheme: light)");
 
-function applyTheme(theme) {
-  document.documentElement.setAttribute("data-theme", theme);
-  localStorage.setItem("earth-atlas-theme", theme);
+function resolveTheme(pref) {
+  if (pref === "auto") {
+    return systemLightQuery.matches ? "light" : "dark";
+  }
+  return pref === "light" ? "light" : "dark";
+}
 
+function applyThemePreference(pref) {
+  localStorage.setItem("earth-atlas-theme", pref);
+  const resolved = resolveTheme(pref);
+  document.documentElement.setAttribute("data-theme", resolved);
+
+  // Update active state on segmented buttons
+  if (themeSegmented) {
+    themeSegmented.querySelectorAll(".theme-seg-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.themeOption === pref);
+    });
+  }
+
+  // Swap map terrain layer
   if (activeBaseLayer) {
     map.removeLayer(activeBaseLayer);
   }
-
-  if (theme === "light") {
-    activeBaseLayer = lightTerrainLayer;
-    themeIcon.textContent = "🌙";
-    themeLabel.textContent = "Dark";
-  } else {
-    activeBaseLayer = darkTerrainLayer;
-    themeIcon.textContent = "☀️";
-    themeLabel.textContent = "Light";
-  }
-
+  activeBaseLayer = resolved === "light" ? lightTerrainLayer : darkTerrainLayer;
   activeBaseLayer.addTo(map);
 }
 
-const initialTheme = localStorage.getItem("earth-atlas-theme") || "dark";
-applyTheme(initialTheme);
+// Initialize theme on load
+const savedPref = localStorage.getItem("earth-atlas-theme") || "dark";
+applyThemePreference(savedPref);
 
-themeToggleBtn.addEventListener("click", () => {
-  const current = document.documentElement.getAttribute("data-theme") || "dark";
-  applyTheme(current === "dark" ? "light" : "dark");
+// React to OS theme changes when set to Auto
+systemLightQuery.addEventListener("change", () => {
+  if ((localStorage.getItem("earth-atlas-theme") || "dark") === "auto") {
+    applyThemePreference("auto");
+  }
 });
+
+// Toggle Profile Dropdown
+if (profileTrigger && profileDropdown) {
+  profileTrigger.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const isOpen = !profileDropdown.classList.contains("hidden");
+    profileDropdown.classList.toggle("hidden", isOpen);
+    profileTrigger.setAttribute("aria-expanded", String(!isOpen));
+  });
+
+  document.addEventListener("click", (e) => {
+    if (profileMenu && !profileMenu.contains(e.target)) {
+      profileDropdown.classList.add("hidden");
+      profileTrigger.setAttribute("aria-expanded", "false");
+    }
+  });
+}
+
+// Handle Light / Auto / Dark clicks
+if (themeSegmented) {
+  themeSegmented.addEventListener("click", (e) => {
+    const btn = e.target.closest(".theme-seg-btn");
+    if (!btn) return;
+    applyThemePreference(btn.dataset.themeOption);
+  });
+}
 
 markersLayer = L.layerGroup().addTo(map);
 
@@ -217,7 +252,13 @@ randomBtn.addEventListener("click", () => {
 });
 
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeDossier();
+  if (e.key === "Escape") {
+    closeDossier();
+    if (profileDropdown) {
+      profileDropdown.classList.add("hidden");
+      profileTrigger.setAttribute("aria-expanded", "false");
+    }
+  }
 });
 
 // Load each individual event JSON listed in events/index.json
