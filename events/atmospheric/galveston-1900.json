@@ -1,0 +1,45 @@
+{
+  "id": "galveston-1900",
+  "title": "The Great Galveston Hurricane",
+  "date": "September 8, 1900",
+  "year": 1900,
+  "category": "Atmospheric",
+  "severity": "Category 4",
+  "location": "Texas, USA",
+  "coords": [
+    29.3013,
+    -94.7977
+  ],
+  "summary": "An intense Category 4 hurricane struck the low-lying barrier island of Galveston with 233 km/h winds and a 4.6-meter storm surge, prompting one of the largest coastal engineering projects in US history—raising the entire city.",
+  "stats": {
+    "Max Winds": "233 km/h",
+    "Storm Surge": "4.6 meters",
+    "Casualties": "6,000–12,000"
+  },
+  "overview": [
+    "In 1900, Galveston was one of the wealthiest port cities in Texas, sitting on a flat barrier island whose highest natural point was just 2.7 meters above sea level.",
+    "Without weather satellites or radar, forecasters believed the approaching tropical cyclone would curve northeast toward Florida. Instead, it intensified over the warm Gulf of Mexico and slammed directly into Galveston as a Category 4 hurricane.",
+    "A 4.6-meter storm surge completely submerged the island, sweeping away more than 3,600 buildings and becoming the deadliest natural disaster in United States history."
+  ],
+  "timeline": [
+    {
+      "time": "Sept 4, 1900",
+      "detail": "Storm crosses Cuba; US Weather Bureau predicts a northward turn."
+    },
+    {
+      "time": "Sept 8, Morning",
+      "detail": "Long Gulf swells and rapidly falling barometric pressure alert local meteorologist Isaac Cline."
+    },
+    {
+      "time": "Sept 8, Evening",
+      "detail": "Eye wall hits Galveston with 233 km/h winds and a 4.6-meter storm surge."
+    },
+    {
+      "time": "1902–1911",
+      "detail": "Engineers construct a 5.2-meter concrete seawall and physically jack up over 2,000 buildings to raise the island's grade."
+    }
+  ],
+  "aftermath": "Galveston's monumental seawall and grade-raising project successfully protected the city from a similarly powerful hurricane in 1915, setting a global precedent for coastal resilience engineering.",
+  "image": "",
+  "videoUrl": ""
+}
