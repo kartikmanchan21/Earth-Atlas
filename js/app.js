@@ -6,10 +6,17 @@ const CATEGORY_COLORS = {
 };
 
 let allEvents = [];
+let filteredEvents = [];
+let activeEventIndex = -1;
 let activeCategory = "All";
 let searchQuery = "";
+let maxYear = 2026;
 let markersLayer = null;
+let impactLayer = null;
+let platesLayer = null;
+let platesVisible = false;
 let activeBaseLayer = null;
+let playInterval = null;
 
 // Initialize Leaflet Map
 const map = L.map("map", {
@@ -23,46 +30,31 @@ const map = L.map("map", {
 
 L.control.zoom({ position: "bottomright" }).addTo(map);
 
-// Map Tile Layers (Free, no API key required)
+// Map Tile Layers (Free, no API key)
 const darkTerrainLayer = L.layerGroup([
   L.tileLayer(
     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-    {
-      attribution: "Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics",
-      maxZoom: 16
-    }
+    { attribution: "Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics", maxZoom: 16 }
   ),
   L.tileLayer(
     "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
-    {
-      maxZoom: 16,
-      pane: "overlayPane"
-    }
+    { maxZoom: 16, pane: "overlayPane" }
   )
 ]);
 
 const lightTerrainLayer = L.tileLayer(
   "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
-  {
-    attribution: "Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ, TomTom, USGS",
-    maxZoom: 16
-  }
+  { attribution: "Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ, TomTom, USGS", maxZoom: 16 }
 );
 
 const blackMapLayer = L.layerGroup([
   L.tileLayer(
     "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
-    {
-      attribution: "Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ",
-      maxZoom: 16
-    }
+    { attribution: "Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ", maxZoom: 16 }
   ),
   L.tileLayer(
     "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
-    {
-      maxZoom: 16,
-      pane: "overlayPane"
-    }
+    { maxZoom: 16, pane: "overlayPane" }
   )
 ]);
 
@@ -78,9 +70,7 @@ const systemLightQuery = window.matchMedia("(prefers-color-scheme: light)");
 let mapStyle = localStorage.getItem("earth-atlas-map-style") || "terrain";
 
 function resolveTheme(pref) {
-  if (pref === "auto") {
-    return systemLightQuery.matches ? "light" : "dark";
-  }
+  if (pref === "auto") return systemLightQuery.matches ? "light" : "dark";
   return pref === "light" ? "light" : "dark";
 }
 
@@ -88,9 +78,7 @@ function updateMapLayer() {
   const resolvedTheme = document.documentElement.getAttribute("data-theme") || "dark";
   document.documentElement.setAttribute("data-map-style", mapStyle);
 
-  if (activeBaseLayer) {
-    map.removeLayer(activeBaseLayer);
-  }
+  if (activeBaseLayer) map.removeLayer(activeBaseLayer);
 
   if (mapStyle === "black") {
     activeBaseLayer = blackMapLayer;
@@ -127,18 +115,14 @@ if (mapStyleToggle) {
   });
 }
 
-// Initialize theme & map style on load
-const savedPref = localStorage.getItem("earth-atlas-theme") || "dark";
-applyThemePreference(savedPref);
+applyThemePreference(localStorage.getItem("earth-atlas-theme") || "dark");
 
-// React to OS theme changes when set to Auto
 systemLightQuery.addEventListener("change", () => {
   if ((localStorage.getItem("earth-atlas-theme") || "dark") === "auto") {
     applyThemePreference("auto");
   }
 });
 
-// Toggle Profile Dropdown
 if (profileTrigger && profileDropdown) {
   profileTrigger.addEventListener("click", (e) => {
     e.stopPropagation();
@@ -155,7 +139,6 @@ if (profileTrigger && profileDropdown) {
   });
 }
 
-// Handle Light / Auto / Dark clicks
 if (themeSegmented) {
   themeSegmented.addEventListener("click", (e) => {
     const btn = e.target.closest(".theme-seg-btn");
@@ -164,7 +147,50 @@ if (themeSegmented) {
   });
 }
 
+// Layers
+impactLayer = L.layerGroup().addTo(map);
 markersLayer = L.layerGroup().addTo(map);
+
+// Tectonic Plate Boundaries Toggle (GeoJSON)
+const platesBtn = document.getElementById("platesBtn");
+
+async function togglePlates() {
+  platesVisible = !platesVisible;
+  platesBtn.classList.toggle("active", platesVisible);
+
+  if (!platesVisible) {
+    if (platesLayer) map.removeLayer(platesLayer);
+    return;
+  }
+
+  if (platesLayer) {
+    platesLayer.addTo(map);
+    return;
+  }
+
+  try {
+    const res = await fetch(
+      "https://raw.githubusercontent.com/fraxen/tectonicplates/master/GeoJSON/PB2002_boundaries.json"
+    );
+    if (!res.ok) throw new Error("Failed to load plate boundaries");
+    const geojson = await res.json();
+    platesLayer = L.geoJSON(geojson, {
+      style: {
+        color: "#f59e0b",
+        weight: 1.6,
+        opacity: 0.72,
+        dashArray: "5 4"
+      }
+    });
+    if (platesVisible) platesLayer.addTo(map);
+  } catch (err) {
+    console.error("Plate boundaries fetch failed:", err);
+    platesVisible = false;
+    platesBtn.classList.remove("active");
+  }
+}
+
+platesBtn.addEventListener("click", togglePlates);
 
 // DOM Elements
 const dossierEl = document.getElementById("dossier");
@@ -173,6 +199,9 @@ const searchInput = document.getElementById("searchInput");
 const filterPills = document.getElementById("filterPills");
 const randomBtn = document.getElementById("randomBtn");
 const eventCounter = document.getElementById("eventCounter");
+const timelineSlider = document.getElementById("timelineSlider");
+const timelineYear = document.getElementById("timelineYear");
+const playTimelineBtn = document.getElementById("playTimelineBtn");
 
 function createMarkerIcon(category) {
   const color = CATEGORY_COLORS[category] || "#ffffff";
@@ -187,8 +216,9 @@ function createMarkerIcon(category) {
 function renderMarkers() {
   markersLayer.clearLayers();
 
-  const filtered = allEvents.filter((ev) => {
+  filteredEvents = allEvents.filter((ev) => {
     const matchesCategory = activeCategory === "All" || ev.category === activeCategory;
+    const matchesYear = ev.year <= maxYear;
     const q = searchQuery.trim().toLowerCase();
     const matchesSearch =
       !q ||
@@ -196,10 +226,10 @@ function renderMarkers() {
       ev.location.toLowerCase().includes(q) ||
       String(ev.year).includes(q) ||
       ev.category.toLowerCase().includes(q);
-    return matchesCategory && matchesSearch;
+    return matchesCategory && matchesYear && matchesSearch;
   });
 
-  filtered.forEach((ev) => {
+  filteredEvents.forEach((ev, idx) => {
     const marker = L.marker(ev.coords, {
       icon: createMarkerIcon(ev.category),
       title: ev.title
@@ -210,14 +240,31 @@ function renderMarkers() {
       offset: [0, -10]
     });
 
-    marker.on("click", () => openDossier(ev));
+    marker.on("click", () => openDossier(ev, idx));
     marker.addTo(markersLayer);
   });
 
-  eventCounter.textContent = `${filtered.length} / ${allEvents.length} events`;
+  eventCounter.textContent = `${filteredEvents.length} / ${allEvents.length} events`;
 }
 
-function openDossier(ev) {
+function drawImpactRing(ev, color) {
+  impactLayer.clearLayers();
+  if (!ev.impactRadiusKm) return;
+
+  L.circle(ev.coords, {
+    radius: ev.impactRadiusKm * 1000,
+    color: color,
+    weight: 1.5,
+    fillColor: color,
+    fillOpacity: 0.16,
+    dashArray: "4 4"
+  })
+    .bindTooltip(ev.impactLabel || `Impact Radius: ${ev.impactRadiusKm} km`)
+    .addTo(impactLayer);
+}
+
+function openDossier(ev, idx = -1) {
+  activeEventIndex = idx >= 0 ? idx : filteredEvents.findIndex((e) => e.id === ev.id);
   const color = CATEGORY_COLORS[ev.category] || "#ffffff";
 
   const catEl = document.getElementById("dossierCategory");
@@ -230,8 +277,15 @@ function openDossier(ev) {
   document.getElementById("dossierLocation").textContent = `${ev.location} • ${ev.date}`;
   document.getElementById("dossierSummary").textContent = ev.summary;
   document.getElementById("dossierCoords").textContent = `${ev.coords[0].toFixed(4)}, ${ev.coords[1].toFixed(4)}`;
-
   document.getElementById("dossierMore").href = `event.html?id=${encodeURIComponent(ev._path)}`;
+
+  const impactEl = document.getElementById("dossierImpact");
+  if (ev.impactRadiusKm) {
+    impactEl.textContent = `Impact Ring: ${ev.impactLabel || ev.impactRadiusKm + " km radius"}`;
+    impactEl.classList.remove("hidden");
+  } else {
+    impactEl.classList.add("hidden");
+  }
 
   const imgWrap = document.getElementById("dossierImageWrap");
   const imgEl = document.getElementById("dossierImage");
@@ -263,15 +317,117 @@ function openDossier(ev) {
   dossierEl.classList.remove("hidden");
   dossierEl.setAttribute("aria-hidden", "false");
 
-  map.flyTo(ev.coords, 6, { duration: 1.4 });
+  drawImpactRing(ev, color);
+  const targetZoom = ev.impactRadiusKm && ev.impactRadiusKm > 200 ? 4.5 : 6.5;
+  map.flyTo(ev.coords, targetZoom, { duration: 1.3 });
 }
 
 function closeDossier() {
   dossierEl.classList.add("hidden");
   dossierEl.setAttribute("aria-hidden", "true");
+  impactLayer.clearLayers();
 }
 
-// Event Listeners
+// Timeline Scrubber
+timelineSlider.addEventListener("input", (e) => {
+  maxYear = Number(e.target.value);
+  timelineYear.textContent = `≤ ${maxYear}`;
+  renderMarkers();
+});
+
+function stopTimelinePlayback() {
+  if (playInterval) {
+    clearInterval(playInterval);
+    playInterval = null;
+    playTimelineBtn.innerHTML = "&#9654;";
+  }
+}
+
+playTimelineBtn.addEventListener("click", () => {
+  if (playInterval) {
+    stopTimelinePlayback();
+    return;
+  }
+  if (maxYear >= 2026) {
+    maxYear = 79;
+    timelineSlider.value = "79";
+  }
+  playTimelineBtn.innerHTML = "&#10074;&#10074;";
+  playInterval = setInterval(() => {
+    maxYear = Math.min(2026, maxYear + (maxYear < 1800 ? 60 : 5));
+    timelineSlider.value = String(maxYear);
+    timelineYear.textContent = `≤ ${maxYear}`;
+    renderMarkers();
+    if (maxYear >= 2026) stopTimelinePlayback();
+  }, 120);
+});
+
+// Side-by-Side Compare Mode
+const compareBtn = document.getElementById("compareBtn");
+const compareModal = document.getElementById("compareModal");
+const closeCompareBtn = document.getElementById("closeCompare");
+const compareSelectA = document.getElementById("compareSelectA");
+const compareSelectB = document.getElementById("compareSelectB");
+const compareGrid = document.getElementById("compareGrid");
+
+function populateCompareSelectors() {
+  const optionsHtml = allEvents
+    .map((ev, i) => `<option value="${i}">${ev.title} (${ev.year})</option>`)
+    .join("");
+  compareSelectA.innerHTML = optionsHtml;
+  compareSelectB.innerHTML = optionsHtml;
+  if (allEvents.length > 1) {
+    compareSelectA.value = "0";
+    compareSelectB.value = "1";
+  }
+  renderComparison();
+}
+
+function renderComparison() {
+  const evA = allEvents[Number(compareSelectA.value)];
+  const evB = allEvents[Number(compareSelectB.value)];
+  if (!evA || !evB) return;
+
+  const buildCol = (ev) => {
+    const color = CATEGORY_COLORS[ev.category] || "#ffffff";
+    const statsRows = Object.entries(ev.stats || {})
+      .map(([k, v]) => `<div class="compare-row"><span>${k}</span><span>${v}</span></div>`)
+      .join("");
+    return `
+      <div class="compare-col">
+        <span class="badge" style="color:${color};border:1px solid ${color}55;">${ev.category}</span>
+        <h3>${ev.title}</h3>
+        <p class="compare-sub">${ev.location} &bull; ${ev.date}</p>
+        <div class="compare-row"><span>Severity</span><span>${ev.severity}</span></div>
+        <div class="compare-row"><span>Impact Radius</span><span>${ev.impactRadiusKm ? ev.impactRadiusKm + " km" : "N/A"}</span></div>
+        ${statsRows}
+      </div>
+    `;
+  };
+
+  compareGrid.innerHTML = buildCol(evA) + buildCol(evB);
+}
+
+compareBtn.addEventListener("click", () => {
+  if (!allEvents.length) return;
+  compareModal.classList.remove("hidden");
+  compareModal.setAttribute("aria-hidden", "false");
+  renderComparison();
+});
+
+function closeCompare() {
+  compareModal.classList.add("hidden");
+  compareModal.setAttribute("aria-hidden", "true");
+}
+
+closeCompareBtn.addEventListener("click", closeCompare);
+compareModal.addEventListener("click", (e) => {
+  if (e.target === compareModal) closeCompare();
+});
+compareSelectA.addEventListener("change", renderComparison);
+compareSelectB.addEventListener("change", renderComparison);
+
+// General Listeners
 closeDossierBtn.addEventListener("click", closeDossier);
 map.on("click", closeDossier);
 
@@ -289,23 +445,51 @@ filterPills.addEventListener("click", (e) => {
   renderMarkers();
 });
 
-randomBtn.addEventListener("click", () => {
-  if (!allEvents.length) return;
-  const pick = allEvents[Math.floor(Math.random() * allEvents.length)];
+function jumpRandom() {
+  const pool = filteredEvents.length ? filteredEvents : allEvents;
+  if (!pool.length) return;
+  const pick = pool[Math.floor(Math.random() * pool.length)];
   openDossier(pick);
-});
+}
 
+randomBtn.addEventListener("click", jumpRandom);
+
+// Keyboard Shortcuts (/, R, ArrowLeft, ArrowRight, Escape)
 document.addEventListener("keydown", (e) => {
+  const tag = document.activeElement?.tagName;
+  const typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+
   if (e.key === "Escape") {
     closeDossier();
+    closeCompare();
     if (profileDropdown) {
       profileDropdown.classList.add("hidden");
       profileTrigger.setAttribute("aria-expanded", "false");
     }
+    if (typing) document.activeElement.blur();
+    return;
+  }
+
+  if (typing) return;
+
+  if (e.key === "/") {
+    e.preventDefault();
+    searchInput.focus();
+  } else if (e.key.toLowerCase() === "r") {
+    e.preventDefault();
+    jumpRandom();
+  } else if (e.key === "ArrowRight" && filteredEvents.length) {
+    e.preventDefault();
+    const nextIdx = (activeEventIndex + 1) % filteredEvents.length;
+    openDossier(filteredEvents[nextIdx], nextIdx);
+  } else if (e.key === "ArrowLeft" && filteredEvents.length) {
+    e.preventDefault();
+    const prevIdx = (activeEventIndex - 1 + filteredEvents.length) % filteredEvents.length;
+    openDossier(filteredEvents[prevIdx], prevIdx);
   }
 });
 
-// Load each individual event JSON listed in events/index.json
+// Load events from events/index.json
 async function init() {
   try {
     const indexRes = await fetch("events/index.json");
@@ -323,6 +507,7 @@ async function init() {
 
     allEvents = loaded;
     renderMarkers();
+    populateCompareSelectors();
   } catch (err) {
     console.error(err);
     eventCounter.textContent = "Error loading events";
@@ -330,5 +515,4 @@ async function init() {
 }
 
 init();
-
-window.addEventListener('load', () => map.invalidateSize());
+window.addEventListener("load", () => map.invalidateSize());
