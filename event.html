@@ -8,8 +8,14 @@
   <!-- Prevent theme flash -->
   <script>
     (function () {
-      const saved = localStorage.getItem("earth-atlas-theme") || "dark";
-      document.documentElement.setAttribute("data-theme", saved);
+      const pref = localStorage.getItem("earth-atlas-theme") || "dark";
+      const resolved =
+        pref === "auto"
+          ? window.matchMedia("(prefers-color-scheme: light)").matches
+            ? "light"
+            : "dark"
+          : pref;
+      document.documentElement.setAttribute("data-theme", resolved);
     })();
   </script>
 
@@ -34,10 +40,53 @@
     <a href="index.html" class="back-link">← Back to Map</a>
     <div class="nav-right">
       <span class="nav-brand">EARTH ATLAS</span>
-      <button id="themeToggle" class="theme-btn" title="Switch Light / Dark Mode" aria-label="Toggle theme">
-        <span id="themeIcon">☀️</span>
-        <span id="themeLabel">Light</span>
-      </button>
+
+      <!-- Profile Dropdown Menu -->
+      <div class="profile-menu" id="profileMenu">
+        <button
+          type="button"
+          class="profile-trigger"
+          id="profileTrigger"
+          aria-expanded="false"
+          aria-haspopup="true"
+        >
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+          </svg>
+          <span>Profile</span>
+          <svg class="chevron-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+
+        <div class="profile-dropdown hidden" id="profileDropdown" role="menu">
+          <div class="dropdown-section-label">Appearance</div>
+          <div class="theme-segmented" id="themeSegmented" role="group" aria-label="Theme">
+            <button type="button" class="theme-seg-btn" data-theme-option="light" title="Light mode">
+              <svg class="seg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+              </svg>
+              <span>Light</span>
+            </button>
+
+            <button type="button" class="theme-seg-btn" data-theme-option="auto" title="Match system theme">
+              <svg class="seg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"></path>
+              </svg>
+              <span>Auto</span>
+            </button>
+
+            <button type="button" class="theme-seg-btn" data-theme-option="dark" title="Dark mode">
+              <svg class="seg-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+              <span>Dark</span>
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   </header>
 
