@@ -1,0 +1,127 @@
+const CATEGORY_COLORS = {
+  Volcanic: "#ff4d4d",
+  Tectonic: "#f59e0b",
+  Anomaly: "#a855f7",
+  Atmospheric: "#38bdf8"
+};
+
+async function loadEventPage() {
+  const params = new URLSearchParams(window.location.search);
+  const eventPath = params.get("id");
+
+  if (!eventPath) {
+    document.getElementById("evTitle").textContent = "No Event Selected";
+    document.getElementById("evSummary").textContent = "Return to the map and choose a disaster marker.";
+    document.getElementById("evCategory").textContent = "ERROR";
+    return;
+  }
+
+  try {
+    const res = await fetch(`events/${eventPath}.json`);
+    if (!res.ok) throw new Error(`Could not load events/${eventPath}.json`);
+    const ev = await res.json();
+
+    const color = CATEGORY_COLORS[ev.category] || "#ffffff";
+    document.title = `${ev.title} — Earth Atlas`;
+
+    // Category & Severity
+    const catEl = document.getElementById("evCategory");
+    catEl.textContent = ev.category;
+    catEl.style.color = color;
+    catEl.style.border = `1px solid ${color}55`;
+
+    document.getElementById("evSeverity").textContent = ev.severity;
+    document.getElementById("evTitle").textContent = ev.title;
+    document.getElementById("evLocation").textContent = `${ev.location} • ${ev.date}`;
+    document.getElementById("evSummary").textContent = ev.summary;
+    document.getElementById("evCoords").textContent = `${ev.coords[0].toFixed(4)}, ${ev.coords[1].toFixed(4)}`;
+
+    // Optional Banner Image
+    if (ev.image) {
+      const imgEl = document.getElementById("evImage");
+      imgEl.src = ev.image;
+      imgEl.alt = ev.title;
+      document.getElementById("evImageWrap").classList.remove("hidden");
+    }
+
+    // Stats
+    const statsEl = document.getElementById("evStats");
+    statsEl.innerHTML = "";
+    Object.entries(ev.stats || {}).forEach(([label, value]) => {
+      const card = document.createElement("div");
+      card.className = "stat-card";
+      card.innerHTML = `<span class="stat-label">${label}</span><span class="stat-value">${value}</span>`;
+      statsEl.appendChild(card);
+    });
+
+    // Overview Paragraphs
+    const overviewEl = document.getElementById("evOverview");
+    overviewEl.innerHTML = "";
+    (ev.overview || [ev.summary]).forEach((para) => {
+      const p = document.createElement("p");
+      p.textContent = para;
+      overviewEl.appendChild(p);
+    });
+
+    // Timeline
+    const timelineEl = document.getElementById("evTimeline");
+    if (ev.timeline && ev.timeline.length) {
+      timelineEl.innerHTML = "";
+      ev.timeline.forEach((step) => {
+        const li = document.createElement("li");
+        li.innerHTML = `<span class="timeline-time">${step.time}</span><div class="timeline-detail">${step.detail}</div>`;
+        timelineEl.appendChild(li);
+      });
+    } else {
+      document.getElementById("evTimelineSection").classList.add("hidden");
+    }
+
+    // Aftermath
+    if (ev.aftermath) {
+      document.getElementById("evAftermath").textContent = ev.aftermath;
+    } else {
+      document.getElementById("evAftermathSection").classList.add("hidden");
+    }
+
+    // Optional Video Link
+    if (ev.videoUrl) {
+      const videoBtn = document.getElementById("evVideo");
+      videoBtn.href = ev.videoUrl;
+      videoBtn.classList.remove("hidden");
+    }
+
+    // Mini Location Map (Esri World Dark Gray, no API key required)
+    const miniMap = L.map("miniMap", {
+      center: ev.coords,
+      zoom: 5,
+      zoomControl: false,
+      attributionControl: false
+    });
+
+    L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+      { maxZoom: 16 }
+    ).addTo(miniMap);
+
+    L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
+      { maxZoom: 16, pane: "overlayPane" }
+    ).addTo(miniMap);
+
+    const icon = L.divIcon({
+      className: "",
+      html: `<div class="atlas-marker" style="background:${color}; color:${color};"></div>`,
+      iconSize: [16, 16],
+      iconAnchor: [8, 8]
+    });
+
+    L.marker(ev.coords, { icon }).addTo(miniMap);
+  } catch (err) {
+    console.error(err);
+    document.getElementById("evCategory").textContent = "NOT FOUND";
+    document.getElementById("evTitle").textContent = "Event Not Found";
+    document.getElementById("evSummary").textContent = "Could not load this disaster file.";
+  }
+}
+
+loadEventPage();
