@@ -490,6 +490,7 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     closeDossier();
     closeCompare();
+    closeGuide();
     if (profileDropdown) {
       profileDropdown.classList.add("hidden");
       profileTrigger.setAttribute("aria-expanded", "false");
@@ -540,6 +541,110 @@ async function init() {
     console.error(err);
     eventCounter.textContent = "Error loading events";
   }
+}
+
+
+// 3-Step First-Visit Welcome Guide Modal
+const guideModal = document.getElementById("guideModal");
+const openGuideBtn = document.getElementById("openGuideBtn");
+const closeGuideBtn = document.getElementById("closeGuide");
+const guideSkipBtn = document.getElementById("guideSkipBtn");
+const guideBackBtn = document.getElementById("guideBackBtn");
+const guideNextBtn = document.getElementById("guideNextBtn");
+const guideStepBadge = document.getElementById("guideStepBadge");
+const guideHeading = document.getElementById("guideHeading");
+const guideDots = document.getElementById("guideDots");
+const guideSteps = document.querySelectorAll(".guide-step");
+
+const GUIDE_TITLES = [
+  "Welcome to Earth Atlas",
+  "Map Controls & Timeline",
+  "Parameters, Compare & Shortcuts"
+];
+let currentGuideStep = 0;
+
+function renderGuideStep(step) {
+  currentGuideStep = Math.max(0, Math.min(GUIDE_TITLES.length - 1, step));
+
+  guideSteps.forEach((el, idx) => {
+    el.classList.toggle("hidden", idx !== currentGuideStep);
+  });
+
+  if (guideDots) {
+    guideDots.querySelectorAll(".guide-dot").forEach((dot, idx) => {
+      dot.classList.toggle("active", idx === currentGuideStep);
+    });
+  }
+
+  if (guideStepBadge) guideStepBadge.textContent = `STEP ${currentGuideStep + 1} OF ${GUIDE_TITLES.length}`;
+  if (guideHeading) guideHeading.textContent = GUIDE_TITLES[currentGuideStep];
+
+  if (guideBackBtn) guideBackBtn.classList.toggle("hidden", currentGuideStep === 0);
+  if (guideSkipBtn) guideSkipBtn.classList.toggle("hidden", currentGuideStep === GUIDE_TITLES.length - 1);
+  if (guideNextBtn) {
+    guideNextBtn.innerHTML =
+      currentGuideStep === GUIDE_TITLES.length - 1 ? "Start Exploring" : "Next &rarr;";
+  }
+}
+
+function openGuide(step = 0) {
+  if (!guideModal) return;
+  renderGuideStep(step);
+  guideModal.classList.remove("hidden");
+  guideModal.setAttribute("aria-hidden", "false");
+}
+
+function closeGuide() {
+  if (!guideModal) return;
+  guideModal.classList.add("hidden");
+  guideModal.setAttribute("aria-hidden", "true");
+  localStorage.setItem("earth-atlas-guide-seen", "true");
+}
+
+if (openGuideBtn) {
+  openGuideBtn.addEventListener("click", () => {
+    if (profileDropdown) {
+      profileDropdown.classList.add("hidden");
+      profileTrigger.setAttribute("aria-expanded", "false");
+    }
+    openGuide(0);
+  });
+}
+
+if (closeGuideBtn) closeGuideBtn.addEventListener("click", closeGuide);
+if (guideSkipBtn) guideSkipBtn.addEventListener("click", closeGuide);
+
+if (guideBackBtn) {
+  guideBackBtn.addEventListener("click", () => renderGuideStep(currentGuideStep - 1));
+}
+
+if (guideNextBtn) {
+  guideNextBtn.addEventListener("click", () => {
+    if (currentGuideStep >= GUIDE_TITLES.length - 1) {
+      closeGuide();
+    } else {
+      renderGuideStep(currentGuideStep + 1);
+    }
+  });
+}
+
+if (guideDots) {
+  guideDots.addEventListener("click", (e) => {
+    const dot = e.target.closest(".guide-dot");
+    if (!dot) return;
+    renderGuideStep(Number(dot.dataset.dot));
+  });
+}
+
+if (guideModal) {
+  guideModal.addEventListener("click", (e) => {
+    if (e.target === guideModal) closeGuide();
+  });
+}
+
+// Show guide automatically on first visit
+if (!localStorage.getItem("earth-atlas-guide-seen")) {
+  setTimeout(() => openGuide(0), 450);
 }
 
 init();
