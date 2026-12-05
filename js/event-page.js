@@ -28,7 +28,6 @@ function createLightTerrain() {
   );
 }
 
-// Profile Dropdown & 3-Way Theme Switcher (Light / Auto / Dark)
 const profileMenu = document.getElementById("profileMenu");
 const profileTrigger = document.getElementById("profileTrigger");
 const profileDropdown = document.getElementById("profileDropdown");
@@ -36,9 +35,7 @@ const themeSegmented = document.getElementById("themeSegmented");
 const systemLightQuery = window.matchMedia("(prefers-color-scheme: light)");
 
 function resolveTheme(pref) {
-  if (pref === "auto") {
-    return systemLightQuery.matches ? "light" : "dark";
-  }
+  if (pref === "auto") return systemLightQuery.matches ? "light" : "dark";
   return pref === "light" ? "light" : "dark";
 }
 
@@ -60,8 +57,7 @@ function applyThemePreference(pref) {
   }
 }
 
-const savedPref = localStorage.getItem("earth-atlas-theme") || "dark";
-applyThemePreference(savedPref);
+applyThemePreference(localStorage.getItem("earth-atlas-theme") || "dark");
 
 systemLightQuery.addEventListener("change", () => {
   if ((localStorage.getItem("earth-atlas-theme") || "dark") === "auto") {
@@ -100,6 +96,69 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
+// Before / After Slider Logic
+function initBeforeAfterSlider(beforeSrc, afterSrc) {
+  const section = document.getElementById("baSection");
+  const beforeImg = document.getElementById("baBefore");
+  const afterImg = document.getElementById("baAfter");
+  const beforeWrap = document.getElementById("baBeforeWrap");
+  const divider = document.getElementById("baDivider");
+  const range = document.getElementById("baRange");
+
+  beforeImg.src = beforeSrc;
+  afterImg.src = afterSrc;
+  section.classList.remove("hidden");
+
+  range.addEventListener("input", (e) => {
+    const val = Number(e.target.value);
+    beforeWrap.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
+    divider.style.left = `${val}%`;
+  });
+}
+
+// Related Events Bar
+async function loadRelatedEvents(currentPath, currentCategory) {
+  try {
+    const res = await fetch("events/index.json");
+    if (!res.ok) return;
+    const paths = await res.json();
+    const otherPaths = paths.filter((p) => p !== currentPath);
+
+    const others = await Promise.all(
+      otherPaths.map((path) =>
+        fetch(`events/${path}.json`)
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => (d ? { ...d, _path: path } : null))
+      )
+    );
+
+    const valid = others.filter(Boolean);
+    const sameCat = valid.filter((e) => e.category === currentCategory);
+    const diffCat = valid.filter((e) => e.category !== currentCategory);
+    const picks = [...sameCat, ...diffCat].slice(0, 3);
+
+    if (!picks.length) return;
+
+    const grid = document.getElementById("relatedGrid");
+    grid.innerHTML = picks
+      .map((ev) => {
+        const color = CATEGORY_COLORS[ev.category] || "#ffffff";
+        return `
+          <a class="related-card" href="event.html?id=${encodeURIComponent(ev._path)}">
+            <span class="badge" style="color:${color};border:1px solid ${color}55;">${ev.category}</span>
+            <h3>${ev.title}</h3>
+            <p class="related-meta">${ev.location} &bull; ${ev.date}</p>
+          </a>
+        `;
+      })
+      .join("");
+
+    document.getElementById("relatedSection").classList.remove("hidden");
+  } catch (err) {
+    console.error("Failed to load related events:", err);
+  }
+}
+
 async function loadEventPage() {
   const params = new URLSearchParams(window.location.search);
   const eventPath = params.get("id");
@@ -135,6 +194,16 @@ async function loadEventPage() {
       imgEl.src = ev.image;
       imgEl.alt = ev.title;
       document.getElementById("evImageWrap").classList.remove("hidden");
+    }
+
+    if (ev.beforeImage && ev.afterImage) {
+      initBeforeAfterSlider(ev.beforeImage, ev.afterImage);
+    }
+
+    if (ev.impactRadiusKm) {
+      const pill = document.getElementById("evImpactPill");
+      pill.textContent = ev.impactLabel || `Impact Radius: ${ev.impactRadiusKm} km`;
+      pill.classList.remove("hidden");
     }
 
     const statsEl = document.getElementById("evStats");
@@ -178,10 +247,10 @@ async function loadEventPage() {
       videoBtn.classList.remove("hidden");
     }
 
-    // Mini Location Map with terrain matching current theme
+    // Mini Location Map + Impact Ring
     miniMap = L.map("miniMap", {
       center: ev.coords,
-      zoom: 5,
+      zoom: ev.impactRadiusKm && ev.impactRadiusKm > 200 ? 4 : 6,
       zoomControl: false,
       attributionControl: false
     });
@@ -189,6 +258,17 @@ async function loadEventPage() {
     const currentResolved = resolveTheme(localStorage.getItem("earth-atlas-theme") || "dark");
     miniBaseLayer = currentResolved === "light" ? createLightTerrain() : createDarkTerrain();
     miniBaseLayer.addTo(miniMap);
+
+    if (ev.impactRadiusKm) {
+      L.circle(ev.coords, {
+        radius: ev.impactRadiusKm * 1000,
+        color: color,
+        weight: 1.5,
+        fillColor: color,
+        fillOpacity: 0.18,
+        dashArray: "4 4"
+      }).addTo(miniMap);
+    }
 
     const icon = L.divIcon({
       className: "",
@@ -198,6 +278,8 @@ async function loadEventPage() {
     });
 
     L.marker(ev.coords, { icon }).addTo(miniMap);
+
+    loadRelatedEvents(eventPath, ev.category);
   } catch (err) {
     console.error(err);
     document.getElementById("evCategory").textContent = "NOT FOUND";
