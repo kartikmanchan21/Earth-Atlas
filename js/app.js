@@ -72,7 +72,6 @@ const profileTrigger = document.getElementById("profileTrigger");
 const profileDropdown = document.getElementById("profileDropdown");
 const themeSegmented = document.getElementById("themeSegmented");
 const mapStyleToggle = document.getElementById("mapStyleToggle");
-const mapStyleLabel = document.getElementById("mapStyleLabel");
 const mapSwatch = document.getElementById("mapSwatch");
 const systemLightQuery = window.matchMedia("(prefers-color-scheme: light)");
 
@@ -95,11 +94,11 @@ function updateMapLayer() {
 
   if (mapStyle === "black") {
     activeBaseLayer = blackMapLayer;
-    if (mapStyleLabel) mapStyleLabel.textContent = "Terrain Map";
+    if (mapStyleToggle) mapStyleToggle.title = "Switch to Terrain Map";
     if (mapSwatch) mapSwatch.classList.add("terrain");
   } else {
     activeBaseLayer = resolvedTheme === "light" ? lightTerrainLayer : darkTerrainLayer;
-    if (mapStyleLabel) mapStyleLabel.textContent = "Black Map";
+    if (mapStyleToggle) mapStyleToggle.title = "Switch to Black Map";
     if (mapSwatch) mapSwatch.classList.remove("terrain");
   }
 
@@ -331,3 +330,5 @@ async function init() {
 }
 
 init();
+
+window.addEventListener('load', () => map.invalidateSize());
