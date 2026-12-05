@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Earth Atlas — Event Dossier</title>
+
+  <!-- Leaflet 1.9.4 CSS -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"
+    crossorigin="anonymous"
+  />
+  <!-- Inter & JetBrains Mono Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/event.css" />
+</head>
+<body class="event-page">
+  <header class="event-nav">
+    <a href="index.html" class="back-link">&larr; Back to Map</a>
+    <span class="nav-brand">EARTH ATLAS</span>
+  </header>
+
+  <main class="event-container" id="eventContainer">
+    <section class="event-hero">
+      <div class="dossier-meta">
+        <span id="evCategory" class="badge">LOADING...</span>
+        <span id="evSeverity" class="severity-tag"></span>
+      </div>
+      <h1 id="evTitle">Loading event...</h1>
+      <p id="evLocation" class="event-location"></p>
+      <p id="evSummary" class="event-lead"></p>
+    </section>
+
+    <div id="evImageWrap" class="event-banner hidden">
+      <img id="evImage" src="" alt="" />
+    </div>
+
+    <section class="event-stats" id="evStats"></section>
+
+    <div class="event-grid">
+      <article class="event-main">
+        <section class="content-block">
+          <h2>Overview</h2>
+          <div id="evOverview" class="prose"></div>
+        </section>
+
+        <section class="content-block" id="evTimelineSection">
+          <h2>Timeline of Events</h2>
+          <ol id="evTimeline" class="timeline"></ol>
+        </section>
+
+        <section class="content-block" id="evAftermathSection">
+          <h2>Impact &amp; Aftermath</h2>
+          <p id="evAftermath" class="prose-p"></p>
+        </section>
+      </article>
+
+      <aside class="event-sidebar">
+        <div class="sidebar-card">
+          <h3>Epicenter Location</h3>
+          <div id="miniMap" class="mini-map"></div>
+          <div class="coords-box">
+            <span class="coords-label">COORDINATES</span>
+            <code id="evCoords">0.0000, 0.0000</code>
+          </div>
+          <a
+            id="evVideo"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="video-btn hidden"
+          >
+            Watch Documentary / Footage &rarr;
+          </a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"
+    crossorigin="anonymous"
+  ></script>
+  <script src="js/event-page.js"></script>
+</body>
+</html>
