@@ -23,7 +23,7 @@ const map = L.map("map", {
 
 L.control.zoom({ position: "bottomright" }).addTo(map);
 
-// Terrain Tile Layers (Free, no API key required)
+// Map Tile Layers (Free, no API key required)
 const darkTerrainLayer = L.layerGroup([
   L.tileLayer(
     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
@@ -49,12 +49,34 @@ const lightTerrainLayer = L.tileLayer(
   }
 );
 
-// Profile Dropdown & 3-Way Theme Switcher (Light / Auto / Dark)
+const blackMapLayer = L.layerGroup([
+  L.tileLayer(
+    "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+    {
+      attribution: "Tiles © Esri — Esri, DeLorme, NAVTEQ",
+      maxZoom: 16
+    }
+  ),
+  L.tileLayer(
+    "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
+    {
+      maxZoom: 16,
+      pane: "overlayPane"
+    }
+  )
+]);
+
+// Profile Dropdown, Theme Switcher & Map Style Switcher
 const profileMenu = document.getElementById("profileMenu");
 const profileTrigger = document.getElementById("profileTrigger");
 const profileDropdown = document.getElementById("profileDropdown");
 const themeSegmented = document.getElementById("themeSegmented");
+const mapStyleToggle = document.getElementById("mapStyleToggle");
+const mapStyleLabel = document.getElementById("mapStyleLabel");
+const mapSwatch = document.getElementById("mapSwatch");
 const systemLightQuery = window.matchMedia("(prefers-color-scheme: light)");
+
+let mapStyle = localStorage.getItem("earth-atlas-map-style") || "terrain";
 
 function resolveTheme(pref) {
   if (pref === "auto") {
@@ -63,27 +85,50 @@ function resolveTheme(pref) {
   return pref === "light" ? "light" : "dark";
 }
 
+function updateMapLayer() {
+  const resolvedTheme = document.documentElement.getAttribute("data-theme") || "dark";
+  document.documentElement.setAttribute("data-map-style", mapStyle);
+
+  if (activeBaseLayer) {
+    map.removeLayer(activeBaseLayer);
+  }
+
+  if (mapStyle === "black") {
+    activeBaseLayer = blackMapLayer;
+    if (mapStyleLabel) mapStyleLabel.textContent = "Terrain Map";
+    if (mapSwatch) mapSwatch.classList.add("terrain");
+  } else {
+    activeBaseLayer = resolvedTheme === "light" ? lightTerrainLayer : darkTerrainLayer;
+    if (mapStyleLabel) mapStyleLabel.textContent = "Black Map";
+    if (mapSwatch) mapSwatch.classList.remove("terrain");
+  }
+
+  activeBaseLayer.addTo(map);
+}
+
 function applyThemePreference(pref) {
   localStorage.setItem("earth-atlas-theme", pref);
   const resolved = resolveTheme(pref);
   document.documentElement.setAttribute("data-theme", resolved);
 
-  // Update active state on segmented buttons
   if (themeSegmented) {
     themeSegmented.querySelectorAll(".theme-seg-btn").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.themeOption === pref);
     });
   }
 
-  // Swap map terrain layer
-  if (activeBaseLayer) {
-    map.removeLayer(activeBaseLayer);
-  }
-  activeBaseLayer = resolved === "light" ? lightTerrainLayer : darkTerrainLayer;
-  activeBaseLayer.addTo(map);
+  updateMapLayer();
 }
 
-// Initialize theme on load
+if (mapStyleToggle) {
+  mapStyleToggle.addEventListener("click", () => {
+    mapStyle = mapStyle === "black" ? "terrain" : "black";
+    localStorage.setItem("earth-atlas-map-style", mapStyle);
+    updateMapLayer();
+  });
+}
+
+// Initialize theme & map style on load
 const savedPref = localStorage.getItem("earth-atlas-theme") || "dark";
 applyThemePreference(savedPref);
 
