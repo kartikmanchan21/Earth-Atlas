@@ -90,7 +90,7 @@ if (themeSegmented) {
 }
 
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") { closeCompare(); if (profileDropdown) {
+  if (e.key === "Escape") { closeCompare(); closeProfileModal(); if (profileDropdown) {
     profileDropdown.classList.add("hidden");
     profileTrigger.setAttribute("aria-expanded", "false");
   } }
@@ -374,6 +374,137 @@ async function loadEventPage() {
     document.getElementById("evTitle").textContent = "Event Not Found";
     document.getElementById("evSummary").textContent = "Could not load this disaster file.";
   }
+}
+
+
+const DEFAULT_SVG_AVATAR = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>`;
+
+let userProfile = { name: "Explorer", title: "Cartographer", avatar: "" };
+try {
+  const savedProf = JSON.parse(localStorage.getItem("earth-atlas-profile") || "{}");
+  userProfile = { ...userProfile, ...savedProf };
+} catch (_) {}
+
+function renderAvatarInto(el, avatarVal) {
+  if (!el) return;
+  if (!avatarVal) {
+    el.innerHTML = DEFAULT_SVG_AVATAR;
+  } else if (avatarVal.startsWith("data:") || avatarVal.startsWith("http")) {
+    el.innerHTML = `<img src="${avatarVal}" alt="Profile avatar" />`;
+  } else {
+    el.textContent = avatarVal;
+  }
+}
+
+function renderProfileUI() {
+  const name = userProfile.name.trim() || "Explorer";
+  const title = userProfile.title.trim() || "Cartographer";
+  const navName = document.getElementById("navProfileName");
+  const dropName = document.getElementById("dropdownUserName");
+  const dropTag = document.getElementById("dropdownUserTag");
+  if (navName) navName.textContent = name;
+  if (dropName) dropName.textContent = name;
+  if (dropTag) dropTag.textContent = title;
+  renderAvatarInto(document.getElementById("navAvatarWrap"), userProfile.avatar);
+  renderAvatarInto(document.getElementById("dropdownAvatarWrap"), userProfile.avatar);
+}
+
+renderProfileUI();
+
+const profileModal = document.getElementById("profileModal");
+const openProfileModalBtn = document.getElementById("openProfileModalBtn");
+const closeProfileModalBtn = document.getElementById("closeProfileModal");
+const cancelProfileBtn = document.getElementById("cancelProfileBtn");
+const profileForm = document.getElementById("profileForm");
+const profileNameInput = document.getElementById("profileNameInput");
+const profileTitleInput = document.getElementById("profileTitleInput");
+const pfpPreview = document.getElementById("pfpPreview");
+const pfpFileInput = document.getElementById("pfpFileInput");
+const pfpRemoveBtn = document.getElementById("pfpRemoveBtn");
+const avatarPresets = document.getElementById("avatarPresets");
+let draftAvatar = userProfile.avatar;
+
+function openProfileModal() {
+  if (profileDropdown) {
+    profileDropdown.classList.add("hidden");
+    profileTrigger.setAttribute("aria-expanded", "false");
+  }
+  draftAvatar = userProfile.avatar;
+  profileNameInput.value = userProfile.name;
+  profileTitleInput.value = userProfile.title;
+  renderAvatarInto(pfpPreview, draftAvatar);
+  profileModal.classList.remove("hidden");
+  profileModal.setAttribute("aria-hidden", "false");
+  profileNameInput.focus();
+}
+
+function closeProfileModal() {
+  if (!profileModal) return;
+  profileModal.classList.add("hidden");
+  profileModal.setAttribute("aria-hidden", "true");
+}
+
+if (openProfileModalBtn) openProfileModalBtn.addEventListener("click", openProfileModal);
+if (closeProfileModalBtn) closeProfileModalBtn.addEventListener("click", closeProfileModal);
+if (cancelProfileBtn) cancelProfileBtn.addEventListener("click", closeProfileModal);
+if (profileModal) {
+  profileModal.addEventListener("click", (e) => {
+    if (e.target === profileModal) closeProfileModal();
+  });
+}
+
+if (pfpFileInput) {
+  pfpFileInput.addEventListener("change", (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = 160;
+        canvas.height = 160;
+        const ctx = canvas.getContext("2d");
+        const minSide = Math.min(img.width, img.height);
+        ctx.drawImage(img, (img.width - minSide) / 2, (img.height - minSide) / 2, minSide, minSide, 0, 0, 160, 160);
+        draftAvatar = canvas.toDataURL("image/jpeg", 0.85);
+        renderAvatarInto(pfpPreview, draftAvatar);
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+if (pfpRemoveBtn) {
+  pfpRemoveBtn.addEventListener("click", () => {
+    draftAvatar = "";
+    if (pfpFileInput) pfpFileInput.value = "";
+    renderAvatarInto(pfpPreview, "");
+  });
+}
+
+if (avatarPresets) {
+  avatarPresets.addEventListener("click", (e) => {
+    const btn = e.target.closest(".preset-avatar");
+    if (!btn) return;
+    draftAvatar = btn.dataset.emoji;
+    renderAvatarInto(pfpPreview, draftAvatar);
+  });
+}
+
+if (profileForm) {
+  profileForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    userProfile = {
+      name: profileNameInput.value.trim() || "Explorer",
+      title: profileTitleInput.value.trim() || "Cartographer",
+      avatar: draftAvatar
+    };
+    localStorage.setItem("earth-atlas-profile", JSON.stringify(userProfile));
+    renderProfileUI();
+    closeProfileModal();
+  });
 }
 
 loadEventPage();
