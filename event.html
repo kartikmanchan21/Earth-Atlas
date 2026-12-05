@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Earth Atlas — Event Dossier</title>
 
-  <!-- Prevent theme flash -->
   <script>
     (function () {
       const pref = localStorage.getItem("earth-atlas-theme") || "dark";
@@ -19,12 +18,7 @@
     })();
   </script>
 
-  <!-- Leaflet 1.9.4 CSS -->
-  <link
-    rel="stylesheet"
-    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-  />
-  <!-- Inter & JetBrains Mono Fonts -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -40,7 +34,6 @@
     <div class="nav-right">
       <span class="nav-brand">EARTH ATLAS</span>
 
-      <!-- Profile Dropdown Menu -->
       <div class="profile-menu" id="profileMenu">
         <button
           type="button"
@@ -104,6 +97,23 @@
       <img id="evImage" src="" alt="" />
     </div>
 
+    <!-- Before / After Draggable Comparison Slider (auto-shows when beforeImage & afterImage exist) -->
+    <section id="baSection" class="content-block hidden">
+      <h2>Before &amp; After Terrain</h2>
+      <div class="ba-slider" id="baSlider">
+        <img id="baAfter" class="ba-img" src="" alt="After event" />
+        <div class="ba-before-wrap" id="baBeforeWrap">
+          <img id="baBefore" class="ba-img" src="" alt="Before event" />
+        </div>
+        <span class="ba-tag ba-tag-left">Before</span>
+        <span class="ba-tag ba-tag-right">After</span>
+        <div class="ba-divider" id="baDivider">
+          <span class="ba-handle">&harr;</span>
+        </div>
+        <input type="range" id="baRange" class="ba-range" min="0" max="100" value="50" aria-label="Before and after comparison" />
+      </div>
+    </section>
+
     <section class="event-stats" id="evStats"></section>
 
     <div class="event-grid">
@@ -128,6 +138,7 @@
         <div class="sidebar-card">
           <h3>Epicenter Location</h3>
           <div id="miniMap" class="mini-map"></div>
+          <div id="evImpactPill" class="impact-pill hidden"></div>
           <div class="coords-box">
             <span class="coords-label">COORDINATES</span>
             <code id="evCoords">0.0000, 0.0000</code>
@@ -144,11 +155,15 @@
         </div>
       </aside>
     </div>
+
+    <!-- Related Events Bar -->
+    <section id="relatedSection" class="related-section hidden">
+      <h2>Explore Related Events</h2>
+      <div id="relatedGrid" class="related-grid"></div>
+    </section>
   </main>
 
-  <script
-    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-  ></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="js/event-page.js"></script>
 </body>
 </html>
