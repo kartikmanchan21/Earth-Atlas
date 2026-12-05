@@ -143,15 +143,20 @@
             <span class="coords-label">COORDINATES</span>
             <code id="evCoords">0.0000, 0.0000</code>
           </div>
-          <a
-            id="evVideo"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="video-btn hidden"
-          >
-            Watch Documentary / Footage &rarr;
-          </a>
+          <div class="dossier-actions">
+            <button type="button" id="evCompareBtn" class="more-btn">
+              Compare with Another
+            </button>
+            <a
+              id="evVideo"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="video-btn secondary hidden"
+            >
+              Watch Documentary / Footage &rarr;
+            </a>
+          </div>
         </div>
       </aside>
     </div>
@@ -162,6 +167,24 @@
       <div id="relatedGrid" class="related-grid"></div>
     </section>
   </main>
+
+  <!-- Side-by-Side Compare Modal -->
+  <div id="compareModal" class="modal-backdrop hidden" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="compareHeading">
+      <div class="modal-header">
+        <h2 id="compareHeading">Compare Disasters</h2>
+        <button type="button" id="closeCompare" class="close-btn modal-close" aria-label="Close compare">&times;</button>
+      </div>
+
+      <div class="compare-selectors">
+        <select id="compareSelectA" aria-label="First disaster"></select>
+        <span class="vs-badge">VS</span>
+        <select id="compareSelectB" aria-label="Second disaster"></select>
+      </div>
+
+      <div class="compare-grid" id="compareGrid"></div>
+    </div>
+  </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="js/event-page.js"></script>
