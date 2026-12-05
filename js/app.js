@@ -28,7 +28,7 @@ const darkTerrainLayer = L.layerGroup([
   L.tileLayer(
     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
     {
-      attribution: "Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics",
+      attribution: "Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics",
       maxZoom: 16
     }
   ),
@@ -44,7 +44,7 @@ const darkTerrainLayer = L.layerGroup([
 const lightTerrainLayer = L.tileLayer(
   "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
   {
-    attribution: "Tiles © Esri — Esri, DeLorme, NAVTEQ, TomTom, USGS",
+    attribution: "Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ, TomTom, USGS",
     maxZoom: 16
   }
 );
@@ -53,7 +53,7 @@ const blackMapLayer = L.layerGroup([
   L.tileLayer(
     "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
     {
-      attribution: "Tiles © Esri — Esri, DeLorme, NAVTEQ",
+      attribution: "Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ",
       maxZoom: 16
     }
   ),
