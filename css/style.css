@@ -396,11 +396,11 @@ html[data-map-style="black"] .leaflet-tile-pane {
   text-align: right;
 }
 
-/* Bottom-Right Icon-Only Map Style Switcher */
-.map-style-btn {
+/* Bottom-Right Controls: [Map Switcher] [Plates] [Zoom] */
+.map-style-btn,
+.plates-map-btn {
   position: fixed;
   bottom: 24px;
-  right: 56px;
   z-index: 500;
   width: 38px;
   height: 38px;
@@ -414,8 +414,33 @@ html[data-map-style="black"] .leaflet-tile-pane {
   border: 1px solid var(--border);
   border-radius: 10px;
   box-shadow: var(--shadow);
+  color: var(--text);
   cursor: pointer;
-  transition: transform 0.15s ease, border-color 0.2s ease;
+  transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.map-style-btn {
+  right: 102px;
+}
+
+.plates-map-btn {
+  right: 56px;
+}
+
+.plates-map-btn:hover {
+  border-color: var(--tectonic);
+  transform: translateY(-1px);
+}
+
+.plates-map-btn.active {
+  background: rgba(245, 158, 11, 0.24);
+  border-color: var(--tectonic);
+  color: var(--tectonic);
+}
+
+.plates-icon {
+  width: 18px;
+  height: 18px;
 }
 
 .map-style-btn:hover { border-color: var(--atmospheric); transform: translateY(-1px); }
@@ -729,4 +754,51 @@ html[data-map-style="black"] .leaflet-tile-pane {
   .compare-grid, .compare-selectors { grid-template-columns: 1fr; }
   .vs-badge { justify-self: center; }
   .dossier { top: auto; height: 62vh; width: calc(100vw - 24px); right: 12px; bottom: 12px; }
+}
+
+.compare-card-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.86rem;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--input-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.15s;
+}
+
+.compare-card-btn:hover {
+  border-color: var(--atmospheric);
+  transform: translateY(-1px);
+}
+
+.compare-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 220px;
+  gap: 8px;
+  color: var(--muted);
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.compare-placeholder strong {
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+button.more-btn {
+  width: 100%;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
 }
