@@ -1,9 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Earth Atlas — Interactive Disaster &amp; Anomaly Archive</title>
+  <title>Earth Atlas — Interactive Disaster & Anomaly Archive</title>
+
+  <!-- Prevent theme flash -->
+  <script>
+    (function () {
+      const saved = localStorage.getItem("earth-atlas-theme") || "dark";
+      document.documentElement.setAttribute("data-theme", saved);
+    })();
+  </script>
 
   <!-- Leaflet 1.9.4 CSS -->
   <link
@@ -30,7 +38,7 @@
       <span class="pulse-dot"></span>
       <div>
         <h1>EARTH ATLAS</h1>
-        <p class="subtitle">Geological Disasters &amp; Natural Anomalies</p>
+        <p class="subtitle">Geological Disasters & Natural Anomalies</p>
       </div>
     </div>
 
@@ -55,6 +63,11 @@
       <button id="randomBtn" class="action-btn" title="Jump to a random event">
         Random Mystery
       </button>
+
+      <button id="themeToggle" class="theme-btn" title="Switch Light / Dark Mode" aria-label="Toggle theme">
+        <span id="themeIcon">☀️</span>
+        <span id="themeLabel">Light</span>
+      </button>
     </div>
   </header>
 
@@ -71,7 +84,7 @@
 
   <!-- Slide-Out Event Dossier Card -->
   <aside id="dossier" class="dossier hidden" aria-hidden="true">
-    <button id="closeDossier" class="close-btn" aria-label="Close panel">&times;</button>
+    <button id="closeDossier" class="close-btn" aria-label="Close panel">×</button>
 
     <div class="dossier-content">
       <div class="dossier-meta">
@@ -80,7 +93,7 @@
       </div>
 
       <h2 id="dossierTitle">Event Title</h2>
-      <p id="dossierLocation" class="location-line">Location &bull; Date</p>
+      <p id="dossierLocation" class="location-line">Location • Date</p>
 
       <div id="dossierImageWrap" class="image-wrap hidden">
         <img id="dossierImage" src="" alt="" />
@@ -97,7 +110,7 @@
 
       <div class="dossier-actions">
         <a id="dossierMore" href="#" class="more-btn">
-          See More &rarr;
+          See More →
         </a>
         <a
           id="dossierVideo"
@@ -106,7 +119,7 @@
           rel="noopener noreferrer"
           class="video-btn secondary hidden"
         >
-          Watch Documentary &rarr;
+          Watch Documentary →
         </a>
       </div>
     </div>
