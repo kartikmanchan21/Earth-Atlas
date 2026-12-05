@@ -1,15 +1,58 @@
-:root {
-  --bg: #000000;
-  --surface: rgba(10, 10, 12, 0.88);
-  --surface-solid: #0a0a0c;
-  --border: rgba(255, 255, 255, 0.12);
-  --text: #f3f4f6;
-  --muted: #9ca3af;
+:root,
+[data-theme="dark"] {
+  --bg: #070b14;
+  --bg-gradient: radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.14), transparent 42%),
+                 radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.15), transparent 45%),
+                 radial-gradient(circle at 50% 90%, rgba(255, 77, 77, 0.1), transparent 50%),
+                 linear-gradient(160deg, #070b14 0%, #0d1324 55%, #090d18 100%);
+  --surface: linear-gradient(145deg, rgba(15, 23, 42, 0.86), rgba(10, 15, 28, 0.92));
+  --surface-solid: #0f172a;
+  --card-bg: linear-gradient(145deg, rgba(30, 41, 59, 0.55), rgba(15, 23, 42, 0.65));
+  --input-bg: rgba(255, 255, 255, 0.06);
+  --border: rgba(148, 163, 184, 0.2);
+  --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  --text: #f8fafc;
+  --text-body: #cbd5e1;
+  --muted: #94a3b8;
+  --code-color: #7dd3fc;
   --volcanic: #ff4d4d;
   --tectonic: #f59e0b;
   --anomaly: #a855f7;
   --atmospheric: #38bdf8;
-  --accent: #ffffff;
+  --accent-grad: linear-gradient(135deg, #38bdf8 0%, #818cf8 55%, #c084fc 100%);
+  --accent-text: #060913;
+  --pill-active-bg: linear-gradient(135deg, #f8fafc, #cbd5e1);
+  --pill-active-text: #0f172a;
+  --marker-border: #090d18;
+  --map-bg: #08111f;
+}
+
+[data-theme="light"] {
+  --bg: #f1f5f9;
+  --bg-gradient: radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.18), transparent 45%),
+                 radial-gradient(circle at 88% 18%, rgba(168, 85, 247, 0.14), transparent 45%),
+                 radial-gradient(circle at 50% 95%, rgba(245, 158, 11, 0.12), transparent 50%),
+                 linear-gradient(160deg, #f8fafc 0%, #eef2ff 55%, #f1f5f9 100%);
+  --surface: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(241, 245, 249, 0.92));
+  --surface-solid: #ffffff;
+  --card-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(241, 245, 249, 0.85));
+  --input-bg: rgba(15, 23, 42, 0.05);
+  --border: rgba(15, 23, 42, 0.12);
+  --shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+  --text: #0f172a;
+  --text-body: #334155;
+  --muted: #64748b;
+  --code-color: #0284c7;
+  --volcanic: #dc2626;
+  --tectonic: #d97706;
+  --anomaly: #9333ea;
+  --atmospheric: #0284c7;
+  --accent-grad: linear-gradient(135deg, #0284c7 0%, #4f46e5 55%, #9333ea 100%);
+  --accent-text: #ffffff;
+  --pill-active-bg: linear-gradient(135deg, #0f172a, #334155);
+  --pill-active-text: #ffffff;
+  --marker-border: #ffffff;
+  --map-bg: #dbeafe;
 }
 
 * {
@@ -25,13 +68,19 @@ html, body {
   color: var(--text);
   font-family: "Inter", system-ui, -apple-system, sans-serif;
   overflow: hidden;
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
 #map {
   position: fixed;
   inset: 0;
   z-index: 1;
-  background: #000000;
+  background: var(--map-bg);
+}
+
+/* Subtle moody grading on dark satellite terrain so glowing markers pop */
+[data-theme="dark"] .leaflet-tile-pane {
+  filter: brightness(0.78) contrast(1.1) saturate(0.85);
 }
 
 /* Top Bar */
@@ -48,10 +97,11 @@ html, body {
   gap: 12px;
   padding: 12px 18px;
   background: var(--surface);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
 }
 
 .brand {
@@ -73,6 +123,10 @@ html, body {
   font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0.14em;
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .subtitle {
@@ -88,19 +142,23 @@ html, body {
 }
 
 .search-wrap input {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--input-bg);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 9px;
   color: var(--text);
   padding: 7px 12px;
   font-size: 0.85rem;
-  width: 210px;
+  width: 205px;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.search-wrap input::placeholder {
+  color: var(--muted);
 }
 
 .search-wrap input:focus {
-  border-color: rgba(255, 255, 255, 0.45);
+  border-color: var(--atmospheric);
 }
 
 .filter-pills {
@@ -123,30 +181,50 @@ html, body {
 
 .pill:hover {
   color: var(--text);
-  border-color: rgba(255, 255, 255, 0.35);
+  border-color: var(--atmospheric);
 }
 
 .pill.active {
-  background: var(--accent);
-  color: #000;
-  border-color: var(--accent);
+  background: var(--pill-active-bg);
+  color: var(--pill-active-text);
+  border-color: transparent;
   font-weight: 600;
 }
 
 .action-btn {
-  background: rgba(168, 85, 247, 0.16);
-  border: 1px solid rgba(168, 85, 247, 0.5);
-  color: #e9d5ff;
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.22), rgba(56, 189, 248, 0.2));
+  border: 1px solid rgba(168, 85, 247, 0.45);
+  color: var(--text);
   padding: 7px 13px;
-  border-radius: 8px;
+  border-radius: 9px;
   font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s, transform 0.15s;
+  transition: transform 0.15s, box-shadow 0.2s;
 }
 
 .action-btn:hover {
-  background: rgba(168, 85, 247, 0.3);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(168, 85, 247, 0.28);
+}
+
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 7px 12px;
+  border-radius: 9px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.theme-btn:hover {
+  border-color: var(--atmospheric);
   transform: translateY(-1px);
 }
 
@@ -161,9 +239,11 @@ html, body {
   gap: 18px;
   padding: 9px 14px;
   background: var(--surface);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
   font-size: 0.76rem;
   color: var(--muted);
 }
@@ -205,7 +285,7 @@ html, body {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  border: 2px solid #000;
+  border: 2px solid var(--marker-border);
   box-shadow: 0 0 14px currentColor;
   cursor: pointer;
 }
@@ -216,23 +296,24 @@ html, body {
   inset: -6px;
   border-radius: 50%;
   border: 2px solid currentColor;
-  opacity: 0.6;
+  opacity: 0.65;
   animation: ring 2.2s ease-out infinite;
 }
 
 /* Slide-Out Dossier Card */
 .dossier {
   position: fixed;
-  top: 86px;
+  top: 88px;
   right: 16px;
   bottom: 16px;
-  width: min(400px, calc(100vw - 32px));
+  width: min(405px, calc(100vw - 32px));
   z-index: 600;
   background: var(--surface);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
   overflow-y: auto;
   transform: translateX(0);
   opacity: 1;
@@ -254,7 +335,7 @@ html, body {
   height: 32px;
   border-radius: 8px;
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--input-bg);
   color: var(--text);
   font-size: 1.25rem;
   line-height: 1;
@@ -262,7 +343,7 @@ html, body {
 }
 
 .close-btn:hover {
-  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--atmospheric);
 }
 
 .dossier-content {
@@ -283,7 +364,7 @@ html, body {
   text-transform: uppercase;
   padding: 4px 9px;
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--input-bg);
 }
 
 .severity-tag {
@@ -309,7 +390,7 @@ html, body {
 
 .image-wrap {
   margin-bottom: 16px;
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--border);
 }
@@ -328,7 +409,7 @@ html, body {
 .summary-text {
   font-size: 0.92rem;
   line-height: 1.65;
-  color: #d1d5db;
+  color: var(--text-body);
   margin-bottom: 20px;
 }
 
@@ -340,9 +421,9 @@ html, body {
 }
 
 .stat-card {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 10px;
 }
 
@@ -367,9 +448,9 @@ html, body {
   justify-content: space-between;
   align-items: center;
   padding: 10px 12px;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 10px;
   margin-bottom: 16px;
 }
 
@@ -382,7 +463,7 @@ html, body {
 .coords-box code {
   font-family: "JetBrains Mono", monospace;
   font-size: 0.8rem;
-  color: #93c5fd;
+  color: var(--code-color);
 }
 
 .dossier-actions {
@@ -400,34 +481,28 @@ html, body {
   font-size: 0.88rem;
   padding: 11px 16px;
   border-radius: 10px;
-  transition: opacity 0.2s, background 0.2s;
+  transition: opacity 0.2s, transform 0.15s;
 }
 
-.more-btn {
-  background: var(--accent);
-  color: #000;
-}
-
-.more-btn:hover {
-  opacity: 0.88;
-}
-
+.more-btn,
 .video-btn {
-  background: var(--accent);
-  color: #000;
+  background: var(--accent-grad);
+  color: var(--accent-text);
+}
+
+.more-btn:hover,
+.video-btn:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
 }
 
 .video-btn.secondary {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--input-bg);
   color: var(--text);
   border: 1px solid var(--border);
 }
 
-.video-btn.secondary:hover {
-  background: rgba(255, 255, 255, 0.14);
-}
-
-/* Leaflet Dark Overrides */
+/* Leaflet Theme Overrides */
 .leaflet-control-zoom a {
   background: var(--surface-solid) !important;
   color: var(--text) !important;
@@ -435,13 +510,14 @@ html, body {
 }
 
 .leaflet-control-attribution {
-  background: rgba(0, 0, 0, 0.7) !important;
-  color: #6b7280 !important;
+  background: var(--surface-solid) !important;
+  color: var(--muted) !important;
+  opacity: 0.85;
   font-size: 10px !important;
 }
 
 .leaflet-control-attribution a {
-  color: #9ca3af !important;
+  color: var(--code-color) !important;
 }
 
 @keyframes pulse {
