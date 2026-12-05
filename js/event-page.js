@@ -90,10 +90,10 @@ if (themeSegmented) {
 }
 
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && profileDropdown) {
+  if (e.key === "Escape") { closeCompare(); if (profileDropdown) {
     profileDropdown.classList.add("hidden");
     profileTrigger.setAttribute("aria-expanded", "false");
-  }
+  } }
 });
 
 // Before / After Slider Logic
@@ -116,25 +116,113 @@ function initBeforeAfterSlider(beforeSrc, afterSrc) {
   });
 }
 
-// Related Events Bar
-async function loadRelatedEvents(currentPath, currentCategory) {
+let allArchiveEvents = [];
+let currentEventObj = null;
+
+const evCompareBtn = document.getElementById("evCompareBtn");
+const compareModal = document.getElementById("compareModal");
+const closeCompareBtn = document.getElementById("closeCompare");
+const compareSelectA = document.getElementById("compareSelectA");
+const compareSelectB = document.getElementById("compareSelectB");
+const compareGrid = document.getElementById("compareGrid");
+
+function buildCompareCol(ev) {
+  const color = CATEGORY_COLORS[ev.category] || "#ffffff";
+  const statsRows = Object.entries(ev.stats || {})
+    .map(([k, v]) => `<div class="compare-row"><span>${k}</span><span>${v}</span></div>`)
+    .join("");
+  return `
+    <div class="compare-col">
+      <span class="badge" style="color:${color};border:1px solid ${color}55;">${ev.category}</span>
+      <h3>${ev.title}</h3>
+      <p class="compare-sub">${ev.location} &bull; ${ev.date}</p>
+      <div class="compare-row"><span>Severity</span><span>${ev.severity}</span></div>
+      <div class="compare-row"><span>Impact Radius</span><span>${ev.impactRadiusKm ? ev.impactRadiusKm + " km" : "N/A"}</span></div>
+      ${statsRows}
+    </div>
+  `;
+}
+
+function renderComparison() {
+  const evA = allArchiveEvents[Number(compareSelectA.value)];
+  if (!evA) return;
+  const valB = compareSelectB.value;
+  const colA = buildCompareCol(evA);
+  const colB =
+    valB === ""
+      ? `<div class="compare-placeholder">
+           <strong>Select a second disaster</strong>
+           <span>Pick another event from the dropdown above to compare side by side.</span>
+         </div>`
+      : buildCompareCol(allArchiveEvents[Number(valB)]);
+  compareGrid.innerHTML = colA + colB;
+}
+
+function setupCompareModal(allEvents, currentEv) {
+  allArchiveEvents = allEvents;
+  currentEventObj = currentEv;
+
+  const optionsHtml = allArchiveEvents
+    .map((ev, i) => `<option value="${i}">${ev.title} (${ev.year})</option>`)
+    .join("");
+  compareSelectA.innerHTML = optionsHtml;
+  compareSelectB.innerHTML =
+    `<option value="">-- Choose another disaster --</option>` + optionsHtml;
+
+  const curIdx = allArchiveEvents.findIndex((e) => e.id === currentEv.id);
+  if (curIdx >= 0) compareSelectA.value = String(curIdx);
+  compareSelectB.value = "";
+}
+
+function closeCompare() {
+  if (!compareModal) return;
+  compareModal.classList.add("hidden");
+  compareModal.setAttribute("aria-hidden", "true");
+}
+
+if (evCompareBtn && compareModal) {
+  evCompareBtn.addEventListener("click", () => {
+    if (!allArchiveEvents.length) return;
+    if (currentEventObj) {
+      const curIdx = allArchiveEvents.findIndex((e) => e.id === currentEventObj.id);
+      if (curIdx >= 0) compareSelectA.value = String(curIdx);
+    }
+    compareSelectB.value = "";
+    compareModal.classList.remove("hidden");
+    compareModal.setAttribute("aria-hidden", "false");
+    renderComparison();
+    compareSelectB.focus();
+  });
+
+  closeCompareBtn.addEventListener("click", closeCompare);
+  compareModal.addEventListener("click", (e) => {
+    if (e.target === compareModal) closeCompare();
+  });
+  compareSelectA.addEventListener("change", renderComparison);
+  compareSelectB.addEventListener("change", renderComparison);
+}
+
+// Related Events Bar + Compare Archive Loader
+async function loadRelatedEvents(currentPath, currentEv) {
   try {
     const res = await fetch("events/index.json");
     if (!res.ok) return;
     const paths = await res.json();
-    const otherPaths = paths.filter((p) => p !== currentPath);
 
-    const others = await Promise.all(
-      otherPaths.map((path) =>
+    const loaded = await Promise.all(
+      paths.map((path) =>
         fetch(`events/${path}.json`)
           .then((r) => (r.ok ? r.json() : null))
           .then((d) => (d ? { ...d, _path: path } : null))
       )
     );
 
-    const valid = others.filter(Boolean);
-    const sameCat = valid.filter((e) => e.category === currentCategory);
-    const diffCat = valid.filter((e) => e.category !== currentCategory);
+    const allValid = loaded.filter(Boolean);
+    setupCompareModal(allValid, currentEv);
+
+    const others = allValid.filter((e) => e._path !== currentPath);
+    const sameCat = others.filter((e) => e.category === currentEv.category);
+    const diffCat = others.filter((e) => e.category !== currentEv.category);
     const picks = [...sameCat, ...diffCat].slice(0, 3);
 
     if (!picks.length) return;
@@ -279,7 +367,7 @@ async function loadEventPage() {
 
     L.marker(ev.coords, { icon }).addTo(miniMap);
 
-    loadRelatedEvents(eventPath, ev.category);
+    loadRelatedEvents(eventPath, ev);
   } catch (err) {
     console.error(err);
     document.getElementById("evCategory").textContent = "NOT FOUND";
