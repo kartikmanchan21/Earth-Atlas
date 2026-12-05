@@ -28,35 +28,76 @@ function createLightTerrain() {
   );
 }
 
-const themeToggleBtn = document.getElementById("themeToggle");
-const themeIcon = document.getElementById("themeIcon");
-const themeLabel = document.getElementById("themeLabel");
+// Profile Dropdown & 3-Way Theme Switcher (Light / Auto / Dark)
+const profileMenu = document.getElementById("profileMenu");
+const profileTrigger = document.getElementById("profileTrigger");
+const profileDropdown = document.getElementById("profileDropdown");
+const themeSegmented = document.getElementById("themeSegmented");
+const systemLightQuery = window.matchMedia("(prefers-color-scheme: light)");
 
-function applyTheme(theme) {
-  document.documentElement.setAttribute("data-theme", theme);
-  localStorage.setItem("earth-atlas-theme", theme);
+function resolveTheme(pref) {
+  if (pref === "auto") {
+    return systemLightQuery.matches ? "light" : "dark";
+  }
+  return pref === "light" ? "light" : "dark";
+}
 
-  if (theme === "light") {
-    themeIcon.textContent = "🌙";
-    themeLabel.textContent = "Dark";
-  } else {
-    themeIcon.textContent = "☀️";
-    themeLabel.textContent = "Light";
+function applyThemePreference(pref) {
+  localStorage.setItem("earth-atlas-theme", pref);
+  const resolved = resolveTheme(pref);
+  document.documentElement.setAttribute("data-theme", resolved);
+
+  if (themeSegmented) {
+    themeSegmented.querySelectorAll(".theme-seg-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.themeOption === pref);
+    });
   }
 
   if (miniMap) {
     if (miniBaseLayer) miniMap.removeLayer(miniBaseLayer);
-    miniBaseLayer = theme === "light" ? createLightTerrain() : createDarkTerrain();
+    miniBaseLayer = resolved === "light" ? createLightTerrain() : createDarkTerrain();
     miniBaseLayer.addTo(miniMap);
   }
 }
 
-const initialTheme = localStorage.getItem("earth-atlas-theme") || "dark";
-applyTheme(initialTheme);
+const savedPref = localStorage.getItem("earth-atlas-theme") || "dark";
+applyThemePreference(savedPref);
 
-themeToggleBtn.addEventListener("click", () => {
-  const current = document.documentElement.getAttribute("data-theme") || "dark";
-  applyTheme(current === "dark" ? "light" : "dark");
+systemLightQuery.addEventListener("change", () => {
+  if ((localStorage.getItem("earth-atlas-theme") || "dark") === "auto") {
+    applyThemePreference("auto");
+  }
+});
+
+if (profileTrigger && profileDropdown) {
+  profileTrigger.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const isOpen = !profileDropdown.classList.contains("hidden");
+    profileDropdown.classList.toggle("hidden", isOpen);
+    profileTrigger.setAttribute("aria-expanded", String(!isOpen));
+  });
+
+  document.addEventListener("click", (e) => {
+    if (profileMenu && !profileMenu.contains(e.target)) {
+      profileDropdown.classList.add("hidden");
+      profileTrigger.setAttribute("aria-expanded", "false");
+    }
+  });
+}
+
+if (themeSegmented) {
+  themeSegmented.addEventListener("click", (e) => {
+    const btn = e.target.closest(".theme-seg-btn");
+    if (!btn) return;
+    applyThemePreference(btn.dataset.themeOption);
+  });
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && profileDropdown) {
+    profileDropdown.classList.add("hidden");
+    profileTrigger.setAttribute("aria-expanded", "false");
+  }
 });
 
 async function loadEventPage() {
@@ -145,8 +186,8 @@ async function loadEventPage() {
       attributionControl: false
     });
 
-    const currentTheme = document.documentElement.getAttribute("data-theme") || "dark";
-    miniBaseLayer = currentTheme === "light" ? createLightTerrain() : createDarkTerrain();
+    const currentResolved = resolveTheme(localStorage.getItem("earth-atlas-theme") || "dark");
+    miniBaseLayer = currentResolved === "light" ? createLightTerrain() : createDarkTerrain();
     miniBaseLayer.addTo(miniMap);
 
     const icon = L.divIcon({
@@ -166,6 +207,3 @@ async function loadEventPage() {
 }
 
 loadEventPage();
-```[cite: 74, 75, 77, 78, 79, 80]
-
-Once you commit all 6 files on GitHub, wait ~30 seconds and press **`Ctrl + Shift + R`** to see the new terrain maps and theme switcher.
