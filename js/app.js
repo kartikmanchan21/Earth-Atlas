@@ -364,6 +364,7 @@ playTimelineBtn.addEventListener("click", () => {
 
 // Side-by-Side Compare Mode
 const compareBtn = document.getElementById("compareBtn");
+const dossierCompareBtn = document.getElementById("dossierCompare");
 const compareModal = document.getElementById("compareModal");
 const closeCompareBtn = document.getElementById("closeCompare");
 const compareSelectA = document.getElementById("compareSelectA");
@@ -375,7 +376,8 @@ function populateCompareSelectors() {
     .map((ev, i) => `<option value="${i}">${ev.title} (${ev.year})</option>`)
     .join("");
   compareSelectA.innerHTML = optionsHtml;
-  compareSelectB.innerHTML = optionsHtml;
+  compareSelectB.innerHTML =
+    `<option value="">-- Choose another disaster --</option>` + optionsHtml;
   if (allEvents.length > 1) {
     compareSelectA.value = "0";
     compareSelectB.value = "1";
@@ -383,37 +385,63 @@ function populateCompareSelectors() {
   renderComparison();
 }
 
-function renderComparison() {
-  const evA = allEvents[Number(compareSelectA.value)];
-  const evB = allEvents[Number(compareSelectB.value)];
-  if (!evA || !evB) return;
-
-  const buildCol = (ev) => {
-    const color = CATEGORY_COLORS[ev.category] || "#ffffff";
-    const statsRows = Object.entries(ev.stats || {})
-      .map(([k, v]) => `<div class="compare-row"><span>${k}</span><span>${v}</span></div>`)
-      .join("");
-    return `
-      <div class="compare-col">
-        <span class="badge" style="color:${color};border:1px solid ${color}55;">${ev.category}</span>
-        <h3>${ev.title}</h3>
-        <p class="compare-sub">${ev.location} &bull; ${ev.date}</p>
-        <div class="compare-row"><span>Severity</span><span>${ev.severity}</span></div>
-        <div class="compare-row"><span>Impact Radius</span><span>${ev.impactRadiusKm ? ev.impactRadiusKm + " km" : "N/A"}</span></div>
-        ${statsRows}
-      </div>
-    `;
-  };
-
-  compareGrid.innerHTML = buildCol(evA) + buildCol(evB);
+function buildCompareCol(ev) {
+  const color = CATEGORY_COLORS[ev.category] || "#ffffff";
+  const statsRows = Object.entries(ev.stats || {})
+    .map(([k, v]) => `<div class="compare-row"><span>${k}</span><span>${v}</span></div>`)
+    .join("");
+  return `
+    <div class="compare-col">
+      <span class="badge" style="color:${color};border:1px solid ${color}55;">${ev.category}</span>
+      <h3>${ev.title}</h3>
+      <p class="compare-sub">${ev.location} &bull; ${ev.date}</p>
+      <div class="compare-row"><span>Severity</span><span>${ev.severity}</span></div>
+      <div class="compare-row"><span>Impact Radius</span><span>${ev.impactRadiusKm ? ev.impactRadiusKm + " km" : "N/A"}</span></div>
+      ${statsRows}
+    </div>
+  `;
 }
 
-compareBtn.addEventListener("click", () => {
+function renderComparison() {
+  const evA = allEvents[Number(compareSelectA.value)];
+  if (!evA) return;
+
+  const valB = compareSelectB.value;
+  const colA = buildCompareCol(evA);
+  const colB =
+    valB === ""
+      ? `<div class="compare-placeholder">
+           <strong>Select a second disaster</strong>
+           <span>Pick another event from the dropdown above to compare side by side.</span>
+         </div>`
+      : buildCompareCol(allEvents[Number(valB)]);
+
+  compareGrid.innerHTML = colA + colB;
+}
+
+function openCompareWith(eventId = null) {
   if (!allEvents.length) return;
+  if (eventId) {
+    const idx = allEvents.findIndex((e) => e.id === eventId);
+    if (idx >= 0) {
+      compareSelectA.value = String(idx);
+      compareSelectB.value = "";
+    }
+  }
   compareModal.classList.remove("hidden");
   compareModal.setAttribute("aria-hidden", "false");
   renderComparison();
-});
+  if (eventId) compareSelectB.focus();
+}
+
+compareBtn.addEventListener("click", () => openCompareWith());
+
+if (dossierCompareBtn) {
+  dossierCompareBtn.addEventListener("click", () => {
+    const current = filteredEvents[activeEventIndex];
+    openCompareWith(current ? current.id : null);
+  });
+}
 
 function closeCompare() {
   compareModal.classList.add("hidden");
