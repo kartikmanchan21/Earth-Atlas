@@ -1,9 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Earth Atlas — Event Dossier</title>
+
+  <!-- Prevent theme flash -->
+  <script>
+    (function () {
+      const saved = localStorage.getItem("earth-atlas-theme") || "dark";
+      document.documentElement.setAttribute("data-theme", saved);
+    })();
+  </script>
 
   <!-- Leaflet 1.9.4 CSS -->
   <link
@@ -23,8 +31,14 @@
 </head>
 <body class="event-page">
   <header class="event-nav">
-    <a href="index.html" class="back-link">&larr; Back to Map</a>
-    <span class="nav-brand">EARTH ATLAS</span>
+    <a href="index.html" class="back-link">← Back to Map</a>
+    <div class="nav-right">
+      <span class="nav-brand">EARTH ATLAS</span>
+      <button id="themeToggle" class="theme-btn" title="Switch Light / Dark Mode" aria-label="Toggle theme">
+        <span id="themeIcon">☀️</span>
+        <span id="themeLabel">Light</span>
+      </button>
+    </div>
   </header>
 
   <main class="event-container" id="eventContainer">
@@ -57,7 +71,7 @@
         </section>
 
         <section class="content-block" id="evAftermathSection">
-          <h2>Impact &amp; Aftermath</h2>
+          <h2>Impact & Aftermath</h2>
           <p id="evAftermath" class="prose-p"></p>
         </section>
       </article>
@@ -77,7 +91,7 @@
             rel="noopener noreferrer"
             class="video-btn hidden"
           >
-            Watch Documentary / Footage &rarr;
+            Watch Documentary / Footage →
           </a>
         </div>
       </aside>
