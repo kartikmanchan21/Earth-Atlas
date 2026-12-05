@@ -119,6 +119,11 @@
             <div><kbd>&larr;</kbd> <kbd>&rarr;</kbd> Cycle</div>
             <div><kbd>Esc</kbd> Close</div>
           </div>
+
+          <div class="dropdown-divider"></div>
+          <button type="button" id="openGuideBtn" class="dropdown-guide-btn">
+            <span>?</span> Open Quick Guide
+          </button>
         </div>
       </div>
     </div>
@@ -240,6 +245,115 @@
       </div>
 
       <div class="compare-grid" id="compareGrid"></div>
+    </div>
+  </div>
+
+  <!-- 3-Step First-Visit Welcome Guide Modal -->
+  <div id="guideModal" class="modal-backdrop hidden" aria-hidden="true">
+    <div class="modal-card guide-card" role="dialog" aria-modal="true" aria-labelledby="guideHeading">
+      <div class="modal-header guide-header">
+        <div>
+          <span class="guide-kicker" id="guideStepBadge">STEP 1 OF 3</span>
+          <h2 id="guideHeading">Welcome to Earth Atlas</h2>
+        </div>
+        <button type="button" id="closeGuide" class="close-btn modal-close" aria-label="Close guide">&times;</button>
+      </div>
+
+      <div class="guide-body">
+        <!-- Step 1 -->
+        <div class="guide-step" data-step="0">
+          <p class="guide-intro">
+            Explore Earth's major volcanic eruptions, megathrust earthquakes, atmospheric extremes, and natural anomalies on an interactive globe.
+          </p>
+
+          <div class="guide-cat-row">
+            <span class="guide-cat-chip"><i class="dot volcanic"></i> Volcanic</span>
+            <span class="guide-cat-chip"><i class="dot tectonic"></i> Tectonic</span>
+            <span class="guide-cat-chip"><i class="dot anomaly"></i> Anomaly</span>
+            <span class="guide-cat-chip"><i class="dot atmospheric"></i> Atmospheric</span>
+          </div>
+
+          <div class="guide-list">
+            <div class="guide-list-item">
+              <strong>Click Any Pulsing Marker</strong>
+              <span>Zooms straight to the epicenter, draws its real-scale <b>Impact Ring</b> on the map, and opens a quick summary card.</span>
+            </div>
+            <div class="guide-list-item">
+              <strong>Deep-Dive Dossiers</strong>
+              <span>Hit <b>See More &rarr;</b> on any card to open the full event page with timelines, aftermath notes, before/after terrain sliders, and related disasters.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="guide-step hidden" data-step="1">
+          <p class="guide-intro">
+            Use the map overlays and timeline controls to see how disasters cluster across space and history.
+          </p>
+
+          <div class="guide-list">
+            <div class="guide-list-item">
+              <strong>Historical Timeline Scrubber (Bottom-Center)</strong>
+              <span>Drag the slider from <b>79 CE</b> to <b>2026</b>—or press <b>&#9654; Play</b>—to watch disasters appear chronologically across the globe.</span>
+            </div>
+            <div class="guide-list-item">
+              <strong>Tectonic Plates Overlay (Bottom-Right)</strong>
+              <span>Toggle the fault-line icon next to zoom to reveal global plate boundaries and the Ring of Fire.</span>
+            </div>
+            <div class="guide-list-item">
+              <strong>Terrain / Black Map &amp; Appearance</strong>
+              <span>Click the bottom-right swatch circle to switch between satellite/topo terrain and a minimal black map. Open <b>Profile</b> for Light, Auto, or Dark mode.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="guide-step hidden" data-step="2">
+          <p class="guide-intro">
+            Every event card displays standardized scientific parameters—plus built-in comparison and keyboard navigation.
+          </p>
+
+          <div class="param-grid">
+            <div class="param-card">
+              <code>VEI (0–8)</code>
+              <span>Volcanic Explosivity Index measuring eruption volume &amp; plume height.</span>
+            </div>
+            <div class="param-card">
+              <code>Mw</code>
+              <span>Moment Magnitude scale measuring total seismic energy released.</span>
+            </div>
+            <div class="param-card">
+              <code>Mt TNT</code>
+              <span>Megatons of TNT equivalent for meteor airbursts &amp; blast yields.</span>
+            </div>
+            <div class="param-card">
+              <code>Category 1–5</code>
+              <span>Saffir-Simpson hurricane scale based on sustained wind speed.</span>
+            </div>
+          </div>
+
+          <div class="guide-list">
+            <div class="guide-list-item">
+              <strong>Side-by-Side Compare &amp; Shortcuts</strong>
+              <span>Click <b>Compare</b> in the top bar (or on any card/page) to pit two disasters side by side. Use <kbd>/</kbd> Search, <kbd>R</kbd> Random, <kbd>&larr;</kbd><kbd>&rarr;</kbd> Cycle, and <kbd>Esc</kbd> Close.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-footer">
+        <div class="guide-dots" id="guideDots" role="tablist" aria-label="Guide steps">
+          <button type="button" class="guide-dot active" data-dot="0" aria-label="Step 1"></button>
+          <button type="button" class="guide-dot" data-dot="1" aria-label="Step 2"></button>
+          <button type="button" class="guide-dot" data-dot="2" aria-label="Step 3"></button>
+        </div>
+
+        <div class="guide-nav-btns">
+          <button type="button" id="guideSkipBtn" class="tool-btn">Skip</button>
+          <button type="button" id="guideBackBtn" class="tool-btn hidden">&larr; Back</button>
+          <button type="button" id="guideNextBtn" class="more-btn guide-next-btn">Next &rarr;</button>
+        </div>
+      </div>
     </div>
   </div>
 
