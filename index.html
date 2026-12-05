@@ -41,7 +41,7 @@
     </div>
 
     <div class="controls">
-      <div class="search-wrap">
+      <div class="search-wrap" id="tourSearch">
         <input
           type="text"
           id="searchInput"
@@ -75,16 +75,50 @@
           aria-expanded="false"
           aria-haspopup="true"
         >
-          <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
-          </svg>
-          <span>Profile</span>
+          <span class="profile-avatar-wrap" id="navAvatarWrap">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+            </svg>
+          </span>
+          <span id="navProfileName">Explorer</span>
           <svg class="chevron-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 12 15 18 9"></polyline>
           </svg>
         </button>
 
         <div class="profile-dropdown hidden" id="profileDropdown" role="menu">
+          <!-- User Card Preview -->
+          <div class="dropdown-user-header">
+            <div class="dropdown-avatar" id="dropdownAvatarWrap">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+              </svg>
+            </div>
+            <div class="dropdown-user-meta">
+              <strong id="dropdownUserName">Explorer</strong>
+              <span id="dropdownUserTag">Cartographer</span>
+            </div>
+          </div>
+
+          <div class="dropdown-divider"></div>
+
+          <button type="button" id="openProfileModalBtn" class="dropdown-item-btn">
+            <svg class="menu-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>Edit Profile</span>
+          </button>
+
+          <button type="button" id="openSettingsModalBtn" class="dropdown-item-btn">
+            <svg class="menu-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span>Settings</span>
+          </button>
+
+          <div class="dropdown-divider"></div>
           <div class="dropdown-section-label">Appearance</div>
           <div class="theme-segmented" id="themeSegmented" role="group" aria-label="Theme">
             <button type="button" class="theme-seg-btn" data-theme-option="light" title="Light mode">
@@ -112,25 +146,16 @@
           </div>
 
           <div class="dropdown-divider"></div>
-          <div class="dropdown-section-label">Shortcuts</div>
-          <div class="shortcuts-list">
-            <div><kbd>/</kbd> Search</div>
-            <div><kbd>R</kbd> Random</div>
-            <div><kbd>&larr;</kbd> <kbd>&rarr;</kbd> Cycle</div>
-            <div><kbd>Esc</kbd> Close</div>
-          </div>
-
-          <div class="dropdown-divider"></div>
           <button type="button" id="openGuideBtn" class="dropdown-guide-btn">
-            <span>?</span> Open Quick Guide
+            <span>?</span> Interactive Tour &amp; Scales
           </button>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Bottom-Left Legend & Counter -->
-  <footer class="bottom-bar">
+  <!-- Bottom-Left Legend, Counter & Live Cursor Coordinates -->
+  <footer class="bottom-bar" id="bottomLegendBar">
     <div class="legend">
       <span class="legend-item"><i class="dot volcanic"></i> Volcanic</span>
       <span class="legend-item"><i class="dot tectonic"></i> Tectonic</span>
@@ -138,6 +163,7 @@
       <span class="legend-item"><i class="dot atmospheric"></i> Atmospheric</span>
     </div>
     <div class="counter" id="eventCounter">Loading archive...</div>
+    <div class="cursor-coords hidden" id="cursorCoords">0.00°, 0.00°</div>
   </footer>
 
   <!-- Bottom-Center Historical Timeline Scrubber -->
@@ -158,7 +184,7 @@
     <span class="timeline-year" id="timelineYear">&le; 2026</span>
   </div>
 
-  <!-- Bottom-Right Map Controls: [Map Switcher] [Plates] [Zoom] -->
+  <!-- Bottom-Right Controls: [Map Switcher] [Lat/Lon Grid] [Plates] [Zoom] -->
   <button
     type="button"
     id="mapStyleToggle"
@@ -167,6 +193,21 @@
     aria-label="Switch map style"
   >
     <span class="map-swatch" id="mapSwatch"></span>
+  </button>
+
+  <button
+    type="button"
+    id="gridBtn"
+    class="grid-map-btn"
+    title="Toggle Latitude &amp; Longitude Grid"
+    aria-label="Toggle latitude and longitude grid"
+  >
+    <svg class="plates-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9"></circle>
+      <ellipse cx="12" cy="12" rx="4.2" ry="9"></ellipse>
+      <line x1="3.5" y1="9" x2="20.5" y2="9"></line>
+      <line x1="3.5" y1="15" x2="20.5" y2="15"></line>
+    </svg>
   </button>
 
   <button
@@ -248,110 +289,148 @@
     </div>
   </div>
 
-  <!-- 3-Step First-Visit Welcome Guide Modal -->
-  <div id="guideModal" class="modal-backdrop hidden" aria-hidden="true">
-    <div class="modal-card guide-card" role="dialog" aria-modal="true" aria-labelledby="guideHeading">
-      <div class="modal-header guide-header">
-        <div>
-          <span class="guide-kicker" id="guideStepBadge">STEP 1 OF 3</span>
-          <h2 id="guideHeading">Welcome to Earth Atlas</h2>
-        </div>
-        <button type="button" id="closeGuide" class="close-btn modal-close" aria-label="Close guide">&times;</button>
+  <!-- Edit Profile Modal -->
+  <div id="profileModal" class="modal-backdrop hidden" aria-hidden="true">
+    <div class="modal-card compact-modal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+      <div class="modal-header">
+        <h2 id="profileModalTitle">Edit Profile</h2>
+        <button type="button" id="closeProfileModal" class="close-btn modal-close" aria-label="Close profile">&times;</button>
       </div>
 
-      <div class="guide-body">
-        <!-- Step 1 -->
-        <div class="guide-step" data-step="0">
-          <p class="guide-intro">
-            Explore Earth's major volcanic eruptions, megathrust earthquakes, atmospheric extremes, and natural anomalies on an interactive globe.
-          </p>
-
-          <div class="guide-cat-row">
-            <span class="guide-cat-chip"><i class="dot volcanic"></i> Volcanic</span>
-            <span class="guide-cat-chip"><i class="dot tectonic"></i> Tectonic</span>
-            <span class="guide-cat-chip"><i class="dot anomaly"></i> Anomaly</span>
-            <span class="guide-cat-chip"><i class="dot atmospheric"></i> Atmospheric</span>
-          </div>
-
-          <div class="guide-list">
-            <div class="guide-list-item">
-              <strong>Click Any Pulsing Marker</strong>
-              <span>Zooms straight to the epicenter, draws its real-scale <b>Impact Ring</b> on the map, and opens a quick summary card.</span>
-            </div>
-            <div class="guide-list-item">
-              <strong>Deep-Dive Dossiers</strong>
-              <span>Hit <b>See More &rarr;</b> on any card to open the full event page with timelines, aftermath notes, before/after terrain sliders, and related disasters.</span>
-            </div>
+      <form id="profileForm" class="modal-form">
+        <div class="pfp-editor">
+          <div class="pfp-preview" id="pfpPreview"></div>
+          <div class="pfp-actions">
+            <label class="tool-btn file-upload-btn">
+              Upload Photo
+              <input type="file" id="pfpFileInput" accept="image/*" hidden />
+            </label>
+            <button type="button" id="pfpRemoveBtn" class="tool-btn">Remove</button>
           </div>
         </div>
 
-        <!-- Step 2 -->
-        <div class="guide-step hidden" data-step="1">
-          <p class="guide-intro">
-            Use the map overlays and timeline controls to see how disasters cluster across space and history.
-          </p>
+        <label class="field-label">
+          <span>Display Name</span>
+          <input type="text" id="profileNameInput" maxlength="24" placeholder="Explorer" />
+        </label>
 
-          <div class="guide-list">
-            <div class="guide-list-item">
-              <strong>Historical Timeline Scrubber (Bottom-Center)</strong>
-              <span>Drag the slider from <b>79 CE</b> to <b>2026</b>—or press <b>&#9654; Play</b>—to watch disasters appear chronologically across the globe.</span>
-            </div>
-            <div class="guide-list-item">
-              <strong>Tectonic Plates Overlay (Bottom-Right)</strong>
-              <span>Toggle the fault-line icon next to zoom to reveal global plate boundaries and the Ring of Fire.</span>
-            </div>
-            <div class="guide-list-item">
-              <strong>Terrain / Black Map &amp; Appearance</strong>
-              <span>Click the bottom-right swatch circle to switch between satellite/topo terrain and a minimal black map. Open <b>Profile</b> for Light, Auto, or Dark mode.</span>
-            </div>
+        <label class="field-label">
+          <span>Title / Badge</span>
+          <input type="text" id="profileTitleInput" maxlength="28" placeholder="Cartographer" />
+        </label>
+
+        <div class="field-label">
+          <span>Quick Avatar Presets</span>
+          <div class="avatar-presets" id="avatarPresets">
+            <button type="button" class="preset-avatar" data-emoji="🌋" title="Volcano">🌋</button>
+            <button type="button" class="preset-avatar" data-emoji="🧭" title="Compass">🧭</button>
+            <button type="button" class="preset-avatar" data-emoji="🌍" title="Globe">🌍</button>
+            <button type="button" class="preset-avatar" data-emoji="⚡" title="Lightning">⚡</button>
+            <button type="button" class="preset-avatar" data-emoji="🛰️" title="Satellite">🛰️</button>
+            <button type="button" class="preset-avatar" data-emoji="☄️" title="Meteor">☄️</button>
           </div>
         </div>
 
-        <!-- Step 3 -->
-        <div class="guide-step hidden" data-step="2">
-          <p class="guide-intro">
-            Every event card displays standardized scientific parameters—plus built-in comparison and keyboard navigation.
-          </p>
+        <div class="modal-footer-actions">
+          <button type="button" id="cancelProfileBtn" class="tool-btn">Cancel</button>
+          <button type="submit" class="more-btn guide-next-btn">Save Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-          <div class="param-grid">
-            <div class="param-card">
-              <code>VEI (0–8)</code>
-              <span>Volcanic Explosivity Index measuring eruption volume &amp; plume height.</span>
-            </div>
-            <div class="param-card">
-              <code>Mw</code>
-              <span>Moment Magnitude scale measuring total seismic energy released.</span>
-            </div>
-            <div class="param-card">
-              <code>Mt TNT</code>
-              <span>Megatons of TNT equivalent for meteor airbursts &amp; blast yields.</span>
-            </div>
-            <div class="param-card">
-              <code>Category 1–5</code>
-              <span>Saffir-Simpson hurricane scale based on sustained wind speed.</span>
-            </div>
-          </div>
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop hidden" aria-hidden="true">
+    <div class="modal-card compact-modal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+      <div class="modal-header">
+        <h2 id="settingsModalTitle">Settings</h2>
+        <button type="button" id="closeSettingsModal" class="close-btn modal-close" aria-label="Close settings">&times;</button>
+      </div>
 
-          <div class="guide-list">
-            <div class="guide-list-item">
-              <strong>Side-by-Side Compare &amp; Shortcuts</strong>
-              <span>Click <b>Compare</b> in the top bar (or on any card/page) to pit two disasters side by side. Use <kbd>/</kbd> Search, <kbd>R</kbd> Random, <kbd>&larr;</kbd><kbd>&rarr;</kbd> Cycle, and <kbd>Esc</kbd> Close.</span>
-            </div>
+      <div class="settings-list">
+        <label class="setting-row">
+          <div>
+            <strong>Impact Radius Rings</strong>
+            <span>Show scaled blast/hazard circles when selecting an event</span>
           </div>
+          <input type="checkbox" id="setImpactRings" checked />
+        </label>
+
+        <label class="setting-row">
+          <div>
+            <strong>Marker Hover Tooltips</strong>
+            <span>Display event title and date when hovering over pins</span>
+          </div>
+          <input type="checkbox" id="setHoverTooltips" checked />
+        </label>
+
+        <label class="setting-row">
+          <div>
+            <strong>Smooth Camera Fly-To</strong>
+            <span>Animate map flight when jumping between disasters</span>
+          </div>
+          <input type="checkbox" id="setSmoothFly" checked />
+        </label>
+
+        <label class="setting-row">
+          <div>
+            <strong>Live Cursor Coordinates</strong>
+            <span>Show real-time latitude &amp; longitude in the bottom bar</span>
+          </div>
+          <input type="checkbox" id="setCursorCoords" checked />
+        </label>
+
+        <label class="setting-row">
+          <div>
+            <strong>Show Tectonic Plates on Startup</strong>
+            <span>Automatically enable fault lines whenever the map opens</span>
+          </div>
+          <input type="checkbox" id="setDefaultPlates" />
+        </label>
+
+        <label class="setting-row">
+          <div>
+            <strong>Show Lat / Lon Grid on Startup</strong>
+            <span>Automatically display coordinate grid lines on load</span>
+          </div>
+          <input type="checkbox" id="setDefaultGrid" />
+        </label>
+
+        <div class="setting-row">
+          <div>
+            <strong>Distance Units</strong>
+            <span>Choose Metric (km) or Imperial (mi) for impact rings</span>
+          </div>
+          <select id="setUnits" class="setting-select">
+            <option value="km">Metric (km)</option>
+            <option value="mi">Imperial (mi)</option>
+          </select>
         </div>
       </div>
 
-      <div class="guide-footer">
-        <div class="guide-dots" id="guideDots" role="tablist" aria-label="Guide steps">
-          <button type="button" class="guide-dot active" data-dot="0" aria-label="Step 1"></button>
-          <button type="button" class="guide-dot" data-dot="1" aria-label="Step 2"></button>
-          <button type="button" class="guide-dot" data-dot="2" aria-label="Step 3"></button>
-        </div>
+      <div class="modal-footer-actions">
+        <button type="button" id="resetSettingsBtn" class="tool-btn">Reset Defaults</button>
+        <button type="button" id="doneSettingsBtn" class="more-btn guide-next-btn">Done</button>
+      </div>
+    </div>
+  </div>
 
+  <!-- Interactive Spotlight Tour Overlay -->
+  <div id="tourOverlay" class="tour-overlay hidden" aria-hidden="true">
+    <div id="tourHighlight" class="tour-highlight"></div>
+    <div id="tourCallout" class="tour-callout" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+      <div class="tour-callout-top">
+        <span class="guide-kicker" id="tourStepLabel">STEP 1 OF 8</span>
+        <button type="button" id="tourCloseBtn" class="tour-x" aria-label="Close tour">&times;</button>
+      </div>
+      <h3 id="tourTitle">Title</h3>
+      <p id="tourBody">Description</p>
+      <div id="tourExtra" class="tour-extra hidden"></div>
+      <div class="tour-callout-footer">
+        <button type="button" id="tourSkipBtn" class="tool-btn">Skip Tour</button>
         <div class="guide-nav-btns">
-          <button type="button" id="guideSkipBtn" class="tool-btn">Skip</button>
-          <button type="button" id="guideBackBtn" class="tool-btn hidden">&larr; Back</button>
-          <button type="button" id="guideNextBtn" class="more-btn guide-next-btn">Next &rarr;</button>
+          <button type="button" id="tourBackBtn" class="tool-btn hidden">&larr; Back</button>
+          <button type="button" id="tourNextBtn" class="more-btn guide-next-btn">Next &rarr;</button>
         </div>
       </div>
     </div>
