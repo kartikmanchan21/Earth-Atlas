@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Earth Atlas — Interactive Disaster & Anomaly Archive</title>
+  <title>Earth Atlas — Interactive Disaster &amp; Anomaly Archive</title>
 
   <!-- Prevent theme flash -->
   <script>
@@ -20,11 +20,8 @@
   </script>
 
   <!-- Leaflet 1.9.4 CSS -->
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"
-    crossorigin="anonymous"
-  />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
   <!-- Inter & JetBrains Mono Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -44,7 +41,7 @@
       <span class="pulse-dot"></span>
       <div>
         <h1>EARTH ATLAS</h1>
-        <p class="subtitle">Geological Disasters & Natural Anomalies</p>
+        <p class="subtitle">Geological Disasters &amp; Natural Anomalies</p>
       </div>
     </div>
 
@@ -94,4 +91,98 @@
             <button type="button" class="theme-seg-btn" data-theme-option="light" title="Light mode">
               <svg class="seg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="4"></circle>
-                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+              </svg>
+              <span>Light</span>
+            </button>
+
+            <button type="button" class="theme-seg-btn" data-theme-option="auto" title="Match system theme">
+              <svg class="seg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"></path>
+              </svg>
+              <span>Auto</span>
+            </button>
+
+            <button type="button" class="theme-seg-btn" data-theme-option="dark" title="Dark mode">
+              <svg class="seg-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+              <span>Dark</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Bottom Event Counter & Legend -->
+  <footer class="bottom-bar">
+    <div class="legend">
+      <span class="legend-item"><i class="dot volcanic"></i> Volcanic</span>
+      <span class="legend-item"><i class="dot tectonic"></i> Tectonic</span>
+      <span class="legend-item"><i class="dot anomaly"></i> Anomaly</span>
+      <span class="legend-item"><i class="dot atmospheric"></i> Atmospheric</span>
+    </div>
+    <div class="counter" id="eventCounter">Loading archive...</div>
+  </footer>
+
+  <!-- Bottom-Right Icon-Only Map Style Switcher (Black vs. Terrain) -->
+  <button
+    type="button"
+    id="mapStyleToggle"
+    class="map-style-btn"
+    title="Switch to Black Map"
+    aria-label="Switch map style"
+  >
+    <span class="map-swatch" id="mapSwatch"></span>
+  </button>
+
+  <!-- Slide-Out Event Dossier Card -->
+  <aside id="dossier" class="dossier hidden" aria-hidden="true">
+    <button id="closeDossier" class="close-btn" aria-label="Close panel">&times;</button>
+
+    <div class="dossier-content">
+      <div class="dossier-meta">
+        <span id="dossierCategory" class="badge">CATEGORY</span>
+        <span id="dossierSeverity" class="severity-tag">SEVERITY</span>
+      </div>
+
+      <h2 id="dossierTitle">Event Title</h2>
+      <p id="dossierLocation" class="location-line">Location &bull; Date</p>
+
+      <div id="dossierImageWrap" class="image-wrap hidden">
+        <img id="dossierImage" src="" alt="" />
+      </div>
+
+      <p id="dossierSummary" class="summary-text"></p>
+
+      <div class="stats-grid" id="dossierStats"></div>
+
+      <div class="coords-box">
+        <span class="coords-label">COORDINATES</span>
+        <code id="dossierCoords">0.0000, 0.0000</code>
+      </div>
+
+      <div class="dossier-actions">
+        <a id="dossierMore" href="#" class="more-btn">
+          See More &rarr;
+        </a>
+        <a
+          id="dossierVideo"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="video-btn secondary hidden"
+        >
+          Watch Documentary &rarr;
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Leaflet 1.9.4 JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
