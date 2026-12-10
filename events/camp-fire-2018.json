@@ -1,0 +1,45 @@
+{
+  "id": "camp-fire-2018",
+  "title": "The Camp Fire",
+  "date": "November 8, 2018",
+  "year": 2018,
+  "category": "Atmospheric",
+  "severity": "Extreme Wildfire",
+  "location": "Butte County, California, USA",
+  "coords": [
+    39.7596,
+    -121.6219
+  ],
+  "impactRadiusKm": 22,
+  "impactLabel": "Paradise & Concow Firestorm Zone (~620 km²)",
+  "summary": "Driven by fierce downslope winds, dry vegetation, and extreme fire weather, the Camp Fire swept through Paradise and surrounding foothills in Northern California, becoming the deadliest and most destructive wildfire in California history.",
+  "stats": {
+    "Casualties": "85",
+    "Area Burned": "620 km² (153,336 ac)",
+    "Structures Lost": "18,804"
+  },
+  "overview": [
+    "Early on November 8, 2018, strong northeasterly winds over the Feather River canyon fanned an ignition near Pulga into a fast-moving wind-driven firestorm.",
+    "Spot fires and wind-blown embers raced ahead of the main flame front, rapidly entering the town of Paradise and choking evacuation routes with heavy smoke and heat.",
+    "Within hours, the fire destroyed nearly 19,000 structures and burned over 62,000 hectares across Butte County."
+  ],
+  "timeline": [
+    {
+      "time": "Nov 8, 2018, ~6:33 AM",
+      "detail": "Fire reported near Poe Powerhouse along Highway 70 in Butte County."
+    },
+    {
+      "time": "Nov 8, 2018, Morning",
+      "detail": "Extreme canyon winds propel flames rapidly toward Concow and Paradise, prompting mass evacuations."
+    },
+    {
+      "time": "Nov 25, 2018",
+      "detail": "Fire reaches 100% containment after burning 153,336 acres."
+    }
+  ],
+  "aftermath": "The Camp Fire reshaped wildfire evacuation planning, alert systems, utility grid hardening, and wildland-urban interface building standards across fire-prone regions.",
+  "image": "",
+  "beforeImage": "",
+  "afterImage": "",
+  "videoUrl": "http://www.youtube.com/watch?v=g_QvIGjvSKc"
+}

@@ -1,0 +1,45 @@
+{
+  "id": "tohoku-tsunami-2011",
+  "title": "Tōhoku Earthquake & Tsunami",
+  "date": "March 11, 2011",
+  "year": 2011,
+  "category": "Tectonic",
+  "severity": "Mw 9.0–9.1",
+  "location": "Off Tōhoku Coast, Japan",
+  "coords": [
+    38.297,
+    142.373
+  ],
+  "impactRadiusKm": 450,
+  "impactLabel": "Megathrust Rupture & Tsunami Reach (~450 km)",
+  "summary": "A massive Mw 9.0–9.1 megathrust earthquake off northeastern Japan triggered towering tsunami waves that inundated coastal cities along the Tōhoku shoreline and caused the Fukushima Daiichi nuclear accident.",
+  "stats": {
+    "Magnitude": "9.0–9.1 Mw",
+    "Max Run-Up": "~40 meters",
+    "Casualties": "19,759 (confirmed/missing)"
+  },
+  "overview": [
+    "On March 11, 2011, a powerful megathrust rupture along the Japan Trench off the Tōhoku coast shook eastern Honshu for several minutes and displaced a huge volume of Pacific seawater.",
+    "Tsunami waves arrived along the Sanriku and Tōhoku coasts within tens of minutes, overtopping seawalls in several locations and reaching run-up heights up to ~40 meters in steep bays.",
+    "At the Fukushima Daiichi Nuclear Power Plant, tsunami inundation knocked out emergency backup power and cooling systems, leading to reactor meltdowns and off-site evacuations."
+  ],
+  "timeline": [
+    {
+      "time": "Mar 11, 2011, 2:46 PM JST",
+      "detail": "Mw 9.0–9.1 earthquake strikes off the Tōhoku coast; JMA issues major tsunami warnings."
+    },
+    {
+      "time": "Mar 11, 2011, ~3:15–3:45 PM JST",
+      "detail": "Devastating tsunami waves strike coastal communities across Iwate, Miyagi, and Fukushima."
+    },
+    {
+      "time": "Mar 11–12, 2011",
+      "detail": "Loss of cooling power at Fukushima Daiichi triggers hydrogen explosions and evacuations."
+    }
+  ],
+  "aftermath": "The 2011 disaster led to major overhauls in tsunami hazard modeling, multi-layered coastal defenses, evacuation drills, and nuclear safety oversight worldwide.",
+  "image": "",
+  "beforeImage": "",
+  "afterImage": "",
+  "videoUrl": "http://www.youtube.com/watch?v=g_QvIGjvSKc"
+}

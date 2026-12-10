@@ -1,0 +1,49 @@
+{
+  "id": "bhopal-gas-tragedy-1984",
+  "title": "Bhopal Gas Tragedy",
+  "date": "December 2–3, 1984",
+  "year": 1984,
+  "category": "Anomaly",
+  "severity": "Catastrophic",
+  "location": "Bhopal, Madhya Pradesh, India",
+  "coords": [
+    23.2811,
+    77.4106
+  ],
+  "impactRadiusKm": 10,
+  "impactLabel": "Toxic Methyl Isocyanate Plume Zone (~10 km)",
+  "summary": "On the night of December 2–3, 1984, over 40 tons of toxic methyl isocyanate (MIC) gas leaked from a Union Carbide pesticide plant in Bhopal, creating a dense ground-hugging chemical cloud across densely populated neighborhoods in the world's worst industrial disaster.",
+  "stats": {
+    "Immediate Deaths": "3,787+ (official)",
+    "Total Estimated": "15,000–20,000+",
+    "People Exposed": "500,000+"
+  },
+  "overview": [
+    "Shortly after midnight on December 3, 1984, water entered Storage Tank E610 at the Union Carbide India Limited (UCIL) pesticide factory in Bhopal, triggering an uncontrollable exothermic chemical reaction.",
+    "Rapidly rising heat and pressure forced open emergency relief valves, venting roughly 40 metric tons of lethal methyl isocyanate (MIC) and other reaction gases into the cool night air.",
+    "Because methyl isocyanate vapor is heavier than air, the invisible, choking cloud stayed close to the ground and drifted southward across sleeping residential colonies around the plant and the Bhopal railway station."
+  ],
+  "timeline": [
+    {
+      "time": "Dec 2, 1984, ~11:00 PM",
+      "detail": "Workers detect a minor MIC leak and burning eyes near the processing unit; pressure inside Tank 610 begins climbing rapidly."
+    },
+    {
+      "time": "Dec 3, 1984, ~12:15 AM",
+      "detail": "Tank temperature and pressure spike beyond gauge limits; safety valves rupture and release a massive toxic gas cloud."
+    },
+    {
+      "time": "Dec 3, 1984, ~12:30–2:00 AM",
+      "detail": "Dense MIC gas blankets surrounding neighborhoods; public warning sirens are delayed or shut off, leaving residents unaware until severe symptoms strike."
+    },
+    {
+      "time": "Dec 3, 1984, Dawn",
+      "detail": "Hospitals are overwhelmed by tens of thousands of patients suffering acute respiratory failure, pulmonary edema, and corneal burns."
+    }
+  ],
+  "aftermath": "Widely regarded as the deadliest industrial disaster in history, the Bhopal tragedy exposed over half a million people to toxic gas, caused decades of chronic respiratory, ocular, and birth-related illnesses, left persistent groundwater and soil contamination around the abandoned plant site, and drove major global reforms in chemical process safety and corporate liability.",
+  "image": "",
+  "beforeImage": "",
+  "afterImage": "",
+  "videoUrl": "https://www.youtube.com/watch?v=BOyll05t6sE"
+}

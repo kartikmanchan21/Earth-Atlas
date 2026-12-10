@@ -1,0 +1,49 @@
+{
+  "id": "krakatoa-1883",
+  "title": "Krakatoa Cataclysmic Eruption",
+  "date": "August 27, 1883",
+  "year": 1883,
+  "category": "Volcanic",
+  "severity": "VEI 6",
+  "location": "Sunda Strait, Indonesia",
+  "coords": [
+    -6.102,
+    105.423
+  ],
+  "impactRadiusKm": 120,
+  "impactLabel": "Primary Tsunami & Pyroclastic Zone (~120 km)",
+  "summary": "Four colossal explosions destroyed over two-thirds of Krakatoa Island, generating the loudest sound in modern recorded history—heard 4,800 km away—and triggering 40-meter tsunamis across Java and Sumatra.",
+  "stats": {
+    "Casualties": "~36,417",
+    "Shockwave": "Circled Earth 7x",
+    "Temp Drop": "-0.4°C global"
+  },
+  "overview": [
+    "Located in the Sunda Strait between Java and Sumatra, Krakatoa began erupting in May 1883 before reaching a cataclysmic climax on August 26–27.",
+    "At 10:02 AM on August 27, the third and largest explosion tore the island apart, collapsing the magma chamber into the sea. The acoustic shockwave ruptured eardrums 64 km away and was heard on Rodrigues Island, 4,800 km across the Indian Ocean.",
+    "Pyroclastic flows raced across the water's surface, and the collapsing caldera generated devastating tsunamis up to 40 meters tall that wiped out coastal towns."
+  ],
+  "timeline": [
+    {
+      "time": "May 20, 1883",
+      "detail": "Ash plumes and booming explosions begin after two centuries of quiet."
+    },
+    {
+      "time": "Aug 26, 1:00 PM",
+      "detail": "The paroxysmal phase starts, sending a black ash cloud 25 km high."
+    },
+    {
+      "time": "Aug 27, 10:02 AM",
+      "detail": "The peak explosion obliterates most of the island and triggers catastrophic tsunamis."
+    },
+    {
+      "time": "1927",
+      "detail": "A new volcanic island, Anak Krakatau ('Child of Krakatoa'), emerges from the submerged caldera."
+    }
+  ],
+  "aftermath": "Sulfur dioxide injected into the stratosphere lowered global temperatures by an estimated 0.4°C the following year and produced vivid crimson sunsets worldwide—believed to have inspired Edvard Munch's painting 'The Scream'.",
+  "image": "",
+  "beforeImage": "",
+  "afterImage": "",
+  "videoUrl": ""
+}

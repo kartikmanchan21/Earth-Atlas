@@ -1,0 +1,49 @@
+{
+  "id": "indian-ocean-2004",
+  "title": "Indian Ocean Megathrust & Tsunami",
+  "date": "December 26, 2004",
+  "year": 2004,
+  "category": "Tectonic",
+  "severity": "Mw 9.1–9.3",
+  "location": "Off Sumatra, Indonesia",
+  "coords": [
+    3.316,
+    95.854
+  ],
+  "impactRadiusKm": 650,
+  "impactLabel": "Fault Rupture Span (~1,300 km)",
+  "summary": "A 1,300 km rupture along the Sunda Trench shifted the seafloor vertically by up to 20 meters, displacing massive volumes of water and sending deadly tsunami waves across 14 Indian Ocean nations.",
+  "stats": {
+    "Magnitude": "9.1–9.3 Mw",
+    "Rupture Length": "1,300 km",
+    "Max Wave": "30+ meters"
+  },
+  "overview": [
+    "At 00:58 UTC on December 26, 2004, the Indo-Australian tectonic plate violently subducted beneath the Burma microplate off the coast of northern Sumatra. The rupture lasted nearly 10 minutes—the longest faulting duration ever recorded.",
+    "The sudden upward snap of the ocean floor displaced an estimated 30 cubic kilometers of seawater, launching a series of tsunami waves traveling at jetliner speeds (up to 800 km/h) across the open ocean.",
+    "With no Indian Ocean tsunami warning system in place at the time, waves struck Banda Aceh within 20 minutes and reached Sri Lanka, India, Thailand, and East Africa hours later."
+  ],
+  "timeline": [
+    {
+      "time": "00:58 UTC",
+      "detail": "Mw 9.1–9.3 megathrust earthquake strikes 160 km off Sumatra."
+    },
+    {
+      "time": "01:15 UTC",
+      "detail": "First waves exceeding 30 meters devastate Banda Aceh, Indonesia."
+    },
+    {
+      "time": "02:30–03:30 UTC",
+      "detail": "Tsunami waves hit Thailand, Sri Lanka, and southern India."
+    },
+    {
+      "time": "07:00+ UTC",
+      "detail": "Waves cross the entire Indian Ocean, striking Somalia and Kenya."
+    }
+  ],
+  "aftermath": "The catastrophe prompted the creation of the Indian Ocean Tsunami Warning and Mitigation System (IOTWMS), deploying deep-ocean DART buoys, coastal tide gauges, and rapid seismic alert networks across the region.",
+  "image": "",
+  "beforeImage": "",
+  "afterImage": "",
+  "videoUrl": ""
+}

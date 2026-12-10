@@ -1,0 +1,49 @@
+{
+  "id": "mt-st-helens-1980",
+  "title": "Mount St. Helens Eruption",
+  "date": "May 18, 1980",
+  "year": 1980,
+  "category": "Volcanic",
+  "severity": "VEI 5",
+  "location": "Washington, USA",
+  "coords": [
+    46.1914,
+    -122.1956
+  ],
+  "impactRadiusKm": 28,
+  "impactLabel": "Lateral Blast Zone (~600 km²)",
+  "summary": "A 5.1-magnitude earthquake triggered the largest subaerial landslide in recorded history, uncorking a superheated lateral blast that leveled 600 square kilometers of forest and reduced the volcano's summit by 400 meters.",
+  "stats": {
+    "Casualties": "57",
+    "Ash Plume": "24 km high",
+    "Energy": "24 Mt TNT"
+  },
+  "overview": [
+    "For two months prior to May 18, 1980, magma intruding beneath Mount St. Helens pushed the volcano's north flank outward by more than 140 meters, creating a massive, unstable bulge.",
+    "At 8:32 AM PDT, a magnitude 5.1 earthquake shook the mountain loose. The entire north face collapsed in a 2.8-cubic-kilometer debris avalanche—suddenly depressurizing the superheated hydrothermal and magma system inside.",
+    "Instead of erupting straight up first, the volcano fired a supersonic lateral blast of hot gas, ash, and rock northward at over 480 km/h, flattening old-growth timber across 600 square kilometers in minutes."
+  ],
+  "timeline": [
+    {
+      "time": "March 20, 1980",
+      "detail": "A 4.2-magnitude earthquake signals the awakening of Mount St. Helens after 123 years of dormancy."
+    },
+    {
+      "time": "April 1980",
+      "detail": "The north flank bulges outward at up to 1.5 meters per day as magma fills the interior."
+    },
+    {
+      "time": "May 18, 8:32 AM",
+      "detail": "A 5.1 earthquake triggers the north-flank landslide and lateral pyroclastic blast."
+    },
+    {
+      "time": "May 18, 8:45 AM",
+      "detail": "A vertical Plinian ash column climbs 24 km into the stratosphere, plunging eastern Washington into darkness."
+    }
+  ],
+  "aftermath": "The eruption reshaped modern volcanology, proving that lateral blasts and sector collapses can devastate areas far beyond traditional lava-flow zones. Spirit Lake was permanently raised by 60 meters, and the blast zone became a living laboratory for ecological recovery.",
+  "image": "",
+  "beforeImage": "",
+  "afterImage": "",
+  "videoUrl": "https://www.youtube.com/watch?v=4hUMIHV_FF0"
+}

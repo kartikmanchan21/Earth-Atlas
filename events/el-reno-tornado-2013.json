@@ -1,0 +1,45 @@
+{
+  "id": "el-reno-tornado-2013",
+  "title": "El Reno Tornado",
+  "date": "May 31, 2013",
+  "year": 2013,
+  "category": "Atmospheric",
+  "severity": "EF3 (Peak ~EF5 winds)",
+  "location": "Oklahoma, USA",
+  "coords": [
+    35.5342,
+    -97.9556
+  ],
+  "impactRadiusKm": 4.2,
+  "impactLabel": "Widest Recorded Tornado Path (~4.2 km wide)",
+  "summary": "A violent, rapidly widening tornado near El Reno, Oklahoma, reached a record 4.2 km width and recorded extreme sub-vortex wind speeds while shifting direction erratically.",
+  "stats": {
+    "Max Width": "4.2 km (2.6 mi)",
+    "Peak Winds": "~475+ km/h (Doppler)",
+    "Casualties": "8"
+  },
+  "overview": [
+    "On May 31, 2013, a supercell thunderstorm over central Oklahoma spawned a tornado near El Reno that rapidly expanded into the widest tornado ever documented in history at 4.2 kilometers across.",
+    "Mobile Doppler radar measurements captured extreme wind speeds inside intense subvortices swirling around the main circulation, making its internal structure far more complex and hazardous than a single funnel.",
+    "Because the storm abruptly changed motion and grew dramatically in width in a short span, it caught storm chasers and motorists off guard despite early warnings."
+  ],
+  "timeline": [
+    {
+      "time": "May 31, 2013, ~6:03 PM",
+      "detail": "Tornado touches down southwest of El Reno, Oklahoma."
+    },
+    {
+      "time": "May 31, 2013, ~6:16 PM",
+      "detail": "Rapid expansion and sharp southward/southeastward jog widen the damage path dramatically."
+    },
+    {
+      "time": "May 31, 2013, ~6:23 PM",
+      "detail": "Reaches its record width of 4.2 km with intense subvortex winds."
+    }
+  ],
+  "aftermath": "The El Reno tornado became a major turning point in severe weather research and storm-chasing safety, highlighting how subvortices and sudden track shifts can affect areas well outside a perceived funnel edge.",
+  "image": "",
+  "beforeImage": "",
+  "afterImage": "",
+  "videoUrl": "http://www.youtube.com/watch?v=g_QvIGjvSKc"
+}
