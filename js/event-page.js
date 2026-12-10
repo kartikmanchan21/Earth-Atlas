@@ -210,7 +210,7 @@ async function loadRelatedEvents(currentId, currentEv) {
     const paths = await res.json();
 
     const loaded = await Promise.all(
-      paths.map((path) =>
+      paths.map((id) =>
         fetch(`events/${id}.json`)
           .then((r) => (r.ok ? r.json() : null))
           .then((d) => d || null)
