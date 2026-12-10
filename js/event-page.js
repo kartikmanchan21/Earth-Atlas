@@ -203,7 +203,7 @@ if (evCompareBtn && compareModal) {
 }
 
 // Related Events Bar + Compare Archive Loader
-async function loadRelatedEvents(currentPath, currentEv) {
+async function loadRelatedEvents(currentId, currentEv) {
   try {
     const res = await fetch("events/index.json");
     if (!res.ok) return;
@@ -211,16 +211,16 @@ async function loadRelatedEvents(currentPath, currentEv) {
 
     const loaded = await Promise.all(
       paths.map((path) =>
-        fetch(`events/${path}.json`)
+        fetch(`events/${id}.json`)
           .then((r) => (r.ok ? r.json() : null))
-          .then((d) => (d ? { ...d, _path: path } : null))
+          .then((d) => d || null)
       )
     );
 
     const allValid = loaded.filter(Boolean);
     setupCompareModal(allValid, currentEv);
 
-    const others = allValid.filter((e) => e._path !== currentPath);
+    const others = allValid.filter((e) => e.id !== currentId);
     const sameCat = others.filter((e) => e.category === currentEv.category);
     const diffCat = others.filter((e) => e.category !== currentEv.category);
     const picks = [...sameCat, ...diffCat].slice(0, 3);
@@ -232,7 +232,7 @@ async function loadRelatedEvents(currentPath, currentEv) {
       .map((ev) => {
         const color = CATEGORY_COLORS[ev.category] || "#ffffff";
         return `
-          <a class="related-card" href="event.html?id=${encodeURIComponent(ev._path)}">
+          <a class="related-card" href="event.html?id=${encodeURIComponent(ev.id)}">
             <span class="badge" style="color:${color};border:1px solid ${color}55;">${ev.category}</span>
             <h3>${ev.title}</h3>
             <p class="related-meta">${ev.location} &bull; ${ev.date}</p>
@@ -249,9 +249,9 @@ async function loadRelatedEvents(currentPath, currentEv) {
 
 async function loadEventPage() {
   const params = new URLSearchParams(window.location.search);
-  const eventPath = params.get("id");
+  const eventId = params.get("id");
 
-  if (!eventPath) {
+  if (!eventId) {
     document.getElementById("evTitle").textContent = "No Event Selected";
     document.getElementById("evSummary").textContent = "Return to the map and choose a disaster marker.";
     document.getElementById("evCategory").textContent = "ERROR";
@@ -259,8 +259,8 @@ async function loadEventPage() {
   }
 
   try {
-    const res = await fetch(`events/${eventPath}.json`);
-    if (!res.ok) throw new Error(`Could not load events/${eventPath}.json`);
+    const res = await fetch(`events/${eventId}.json`);
+    if (!res.ok) throw new Error(`Could not load events/${eventId}.json`);
     const ev = await res.json();
 
     const color = CATEGORY_COLORS[ev.category] || "#ffffff";
@@ -367,7 +367,7 @@ async function loadEventPage() {
 
     L.marker(ev.coords, { icon }).addTo(miniMap);
 
-    loadRelatedEvents(eventPath, ev);
+    loadRelatedEvents(eventId, ev);
   } catch (err) {
     console.error(err);
     document.getElementById("evCategory").textContent = "NOT FOUND";
