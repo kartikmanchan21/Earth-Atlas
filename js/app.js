@@ -630,7 +630,7 @@ function openDossier(ev, idx = -1) {
   document.getElementById("dossierLocation").textContent = `${ev.location} • ${ev.date}`;
   document.getElementById("dossierSummary").textContent = ev.summary;
   document.getElementById("dossierCoords").textContent = `${ev.coords[0].toFixed(4)}, ${ev.coords[1].toFixed(4)}`;
-  document.getElementById("dossierMore").href = `event.html?id=${encodeURIComponent(ev._path)}`;
+  document.getElementById("dossierMore").href = `event.html?id=${encodeURIComponent(ev.id)}`;
 
   const impactEl = document.getElementById("dossierImpact");
   if (ev.impactRadiusKm) {
@@ -1053,10 +1053,10 @@ async function init() {
     const paths = await indexRes.json();
 
     const loaded = await Promise.all(
-      paths.map((path) =>
-        fetch(`events/${path}.json`).then((res) => {
-          if (!res.ok) throw new Error(`Failed to load events/${path}.json`);
-          return res.json().then((data) => ({ ...data, _path: path }));
+      paths.map((eventId) =>
+        fetch(`events/${eventId}.json`).then((res) => {
+          if (!res.ok) throw new Error(`Failed to load events/${eventId}.json`);
+          return res.json();
         })
       )
     );
